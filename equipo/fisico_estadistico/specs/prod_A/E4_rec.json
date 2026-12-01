@@ -1,0 +1,71 @@
+{
+ "group": "results_v3/prod_A/rec",
+ "ensembles": [
+  {
+   "name": "r0",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.0
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  },
+  {
+   "name": "r0.003",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.003
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  },
+  {
+   "name": "r0.01",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.01
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  },
+  {
+   "name": "r0.02",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.02
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  },
+  {
+   "name": "r0.05",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.05
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  },
+  {
+   "name": "r0.15",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "rec": 0.15
+   },
+   "n": 100,
+   "base_seed": 25400,
+   "T": 2000
+  }
+ ]
+}

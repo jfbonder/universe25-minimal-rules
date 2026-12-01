@@ -1,0 +1,556 @@
+% ======================================================================================================
+% Appendix: mathematical results for the minimal model.
+% Self-contained fragment. It compiles inside elsarticle and also with a minimal preamble
+% (\usepackage{amsmath,amsthm}); it uses no amssymb symbol and defines its own environments if absent.
+% Citations use \cite only (keys listed at the end of this file).
+% ======================================================================================================
+\makeatletter
+% Results are numbered A.1, A.2, ... (this is the only appendix of the paper; change \appletter otherwise).
+\providecommand{\appletter}{A}
+\@ifundefined{appthm}{\newtheorem{appthm}{Theorem}\renewcommand{\theappthm}{\appletter.\arabic{appthm}}}{}
+\@ifundefined{applem}{\newtheorem{applem}[appthm]{Lemma}}{}
+\@ifundefined{appprop}{\newtheorem{appprop}[appthm]{Proposition}}{}
+\@ifundefined{appconj}{\newtheorem{appconj}[appthm]{Conjecture}}{}
+\@ifundefined{appdefn}{\newtheorem{appdefn}[appthm]{Definition}}{}
+\@ifundefined{proof}{%
+  \newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}}{}
+\makeatother
+\providecommand{\Text}{T_{\rm ext}}
+\providecommand{\apE}{\mathrm{E}}
+\providecommand{\apP}{\mathrm{P}}
+\providecommand{\apind}{\mathbf{1}}
+\providecommand{\apLE}{\mathrm{LE}_\mu}
+\providecommand{\apmin}{a_{\min}}
+\providecommand{\aprep}{a_{\mathrm{rep}}}
+\providecommand{\apmax}{a_{\max}}
+\providecommand{\appmin}{p_{\min}}
+\providecommand{\apB}{B_{\max}}
+\providecommand{\apclip}{\Pi_{[0,1]}}
+
+\section{Mathematical results for the minimal model}
+\label{app:proofs}
+
+This appendix collects what can be proved about the minimal model, with complete proofs, and states
+separately what cannot. The results are of two kinds. Some hold for the model exactly as simulated: a bound on
+abundance that scales with the area of the arena and does not depend on the attraction $\alpha$
+(Theorem~\ref{thm:app-abundance}); almost-sure extinction with an exponential moment of the extinction time
+(Theorem~\ref{thm:app-extinction}); and the absorbing sterile phase when recovery is absent
+(Propositions~\ref{prop:app-ratchet} and~\ref{prop:app-sterile}). One result, survival without damage
+(Theorem~\ref{thm:app-panmictic}), is proved only for a variant in which mates are found anywhere in the arena; for
+the lattice it remains a conjecture. Table~\ref{tab:app-status} summarises the status of each statement. The
+constants in the proofs are explicit and, where they are useless in practice, we say so.
+
+\begin{table}[!htb]
+\centering
+\caption{Status of the statements of this appendix. ``Proved'' means a complete proof is given here; ``numerical''
+means the statement is supported only by the simulations of the main text.}
+\label{tab:app-status}
+\small
+\begin{tabular}{@{}p{0.62\textwidth}p{0.30\textwidth}@{}}
+\hline
+Statement & Status \\
+\hline
+At most $(M-1)$ fertile weaned mice per cell, hence at most $(M-1)|G|$ in the arena (Lemma~\ref{lem:app-switch}) &
+proved, any $r\ge0$, $\gamma>0$ \\
+$\apE N_t\le N_0+\beta\,\apLE$ with $\beta\propto|G|$, uniformly in $\alpha$ (Theorem~\ref{thm:app-abundance}) &
+proved, any $r\ge0$, $\gamma>0$ \\
+Extinction almost surely, $\apE e^{\theta\Text}<\infty$ (Theorem~\ref{thm:app-extinction}) & proved, any $r\ge0$,
+$\gamma>0$ \\
+Individual states never increase; the sterile set is absorbing (Proposition~\ref{prop:app-ratchet}) & proved,
+$r=0$ \\
+After sterility, extinction time $=$ largest residual life span (Proposition~\ref{prop:app-sterile}) & proved,
+$r=0$ \\
+Recovery of a sterile mouse over its remaining life is at most $r$ per week (Proposition~\ref{prop:app-leak}) &
+proved, $r>0$; later generations open \\
+Removing rule~2 is equivalent in law to removing rule~1 (Proposition~\ref{prop:app-rule2}) & proved \\
+$\gamma=0$: survival with positive probability and exponential growth (Theorem~\ref{thm:app-panmictic}) & proved
+(panmictic mating) \\
+$\gamma=0$ on the lattice: the same (Conjecture~\ref{conj:app-lattice}) & numerical \\
+Time scale of the collapse; necessity of long life, of attraction and of $r\ll\gamma$ (\ref{sec:app-open})
+& numerical / open \\
+\hline
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{The model as a Markov chain}
+\label{sec:app-chain}
+
+\paragraph{State} The arena is a set $G$ of $|G|=L^2$ cells with hard edges; the Moore neighbourhood of a cell is
+the set of cells of $G$ at Chebyshev distance at most one, the cell itself included. A mouse $i$ carries a cell
+$x_i\in G$, an age $a_i\in\{0,1,2,\dots\}$ in weeks, a sex, a reproductive state $s_i\in[0,1]$ and, if it is a
+female, a gestation counter $g_i\in\{0,1,\dots,g_0\}$ ($g_i=0$ means not pregnant) and the size $\ell_i$ of the
+litter she carries ($\ell_i=0$ if not pregnant). Each ordered pair of mice carries an affinity $F_{ij}\in[0,1]$.
+Mice of age at most $n_0$ are \emph{nestlings}; the others are \emph{weaned}. We write $X_t$ for the list of mice
+with their attributes and the affinities at the end of week $t$, $N_t$ for the number of mice and
+$\Text=\inf\{t:N_t=0\}$.
+
+\paragraph{One week} Week $t+1$ takes $X_t$ to $X_{t+1}$ in seven steps; all random choices are independent given
+the past.
+\begin{itemize}
+\item[(W1)] \emph{Movement.} Each weaned mouse moves to a cell $y$ of its Moore neighbourhood with probability
+proportional to $1+\alpha\sum_{j\in y}F_{ij}$. Nestlings do not move.
+\item[(W2)] \emph{Affinities.} $F_{ij}\leftarrow(1-\eta)F_{ij}+\eta$ if $i$ and $j$ are at Chebyshev distance at
+most one, $F_{ij}\leftarrow(1-\delta)F_{ij}$ otherwise.
+\item[(W3)] \emph{Crowding damage} (rule~1). Let $m_i$ be the number of weaned mice in the cell of $i$, $i$
+included (for a nestling, the weaned mice plus one). Then
+$s_i\leftarrow\apclip\bigl(s_i+r-\gamma(m_i-m_c)_+\bigr)$, where $\apclip$ is the projection onto $[0,1]$.
+\item[(W4)] \emph{Conception} (rule~2). The counter of every pregnant female decreases by one; a female whose
+counter reaches zero is due to give birth in (W5). Each female with $\apmin\le a_i\le\aprep$ and $g_i=0$ (including one
+that is due to give birth this week) whose cell holds at least one male with $\apmin\le a\le\aprep$ picks one of them uniformly
+and conceives with probability $p_0\,s_f\,s_m$, with the states after (W3). She then sets $g_i=g_0$ and draws
+$\ell_i$ from the litter-size law, supported on $\{\xi_{\min},\dots,\xi_{\max}\}$ with mean $\bar\xi$.
+\item[(W5)] \emph{Births.} Each female due to give birth (her counter reached zero in (W4)) delivers the litter
+conceived $g_0$ weeks earlier: each of her $\ell_i$ pups survives independently with probability $q$; the survivors are added
+with age $0$, independent sexes (each male with probability $1/2$), the mother's cell and the mother's current
+state $s$. $B_{t+1}$ denotes the number of surviving pups.
+\item[(W6)] \emph{Ageing.} $a_i\leftarrow a_i+1$ for every mouse, the pups of (W5) included.
+\item[(W7)] \emph{Death} (rule~3). Each mouse dies independently with probability
+\[
+  p(a_i)=1-\bigl(1-h(a_i)\bigr)(1-\mu),\qquad h(a)=\frac{1}{1+e^{-k(a-\apmax)}},
+\]
+where $\mu=\mu_{\rm bg}$ is the background mortality. A pregnant female that dies loses her litter.
+\end{itemize}
+Attraction (rule~4) enters only through (W1). The reference parameters are $L=30$, $\gamma=0.15$, $m_c=16$,
+$r=0.001$, $p_0=0.105$, $q=0.8$, litter sizes $3$ to $10$ with $\bar\xi=6.55$, $\apmin=6$, $\aprep=80$,
+$\apmax=120$, $k=0.15$, $\mu=0.003$, $g_0=n_0=3$, $\alpha=12$, $\eta=0.2$ and $\delta=0.01$. We assume $g_0\ge1$
+(with $g_0=0$ births coincide with conceptions and everything below holds with $g_0=0$).
+
+\paragraph{Markov property} The gestation counters and the stored litter sizes are part of the state. Without
+them the process is not Markov, because the births of week $t+1$ depend on conceptions made up to $g_0$ weeks
+earlier. With them, every step above depends only on $X_t$ and on fresh randomness, so $(X_t)$ is a
+time-homogeneous Markov chain on a general (uncountable) state space, and the empty colony $\emptyset$ is
+absorbing: with no mice there are no pregnancies left. The arguments below never use countability or a bound on
+ages; they use only the independence of deaths in (W7) and deterministic bounds on births.
+
+\paragraph{Standing assumptions and notation}
+\begin{itemize}
+\item[(A1)] $n_0<\apmin$: nestlings do not breed.
+\item[(A2)] $0\le\mu<1$, so that $0<p(a)<1$ for every age $a$.
+\item[(A3)] $X_0$ has finitely many mice and no pregnant female (the initial condition of the main text).
+\end{itemize}
+Since $h$ is increasing, the smallest death probability is $\appmin:=p(1)$, and
+$\appmin\ge\max\{h(1),\mu\}>0$. For the reference parameters,
+$\appmin=3.0\times10^{-3}$, and $\appmin=1.8\times10^{-8}$ if $\mu=0$. Let
+\[
+  S_\mu(a)=\prod_{b=1}^{a}\bigl(1-p(b)\bigr),\quad S_\mu(0)=1,\qquad \apLE=\sum_{a\ge1}S_\mu(a);
+\]
+$\apLE$ is the expected number of whole weeks a pup lives after its week of birth, $88.2$ for $\mu=0.003$ and
+$102.8$ for $\mu=0$. $\mathcal F_t$ is the history up to the end of week $t$.
+
+\begin{applem}[deaths]\label{lem:app-deaths}
+Conditionally on the history up to step (W6) of a week, the mice die independently, mouse $i$ with probability
+$p(a_i)$. Hence, conditionally on $\mathcal F_{t_0}$, the mice alive at the end of week $t_0$ survive
+independently of each other, and a mouse of age $a$ at the end of week $t_0$ is alive at
+the end of week $t_0+u$ with probability $S_\mu(a+u)/S_\mu(a)$. A pup born in week $u$ is alive at the end of
+week $t\ge u$ with probability $S_\mu(t-u+1)$, conditionally on the history up to its birth.
+\end{applem}
+
+\begin{proof}
+The first sentence is rule (W7). Death does not depend on the state $s$, the cell or the other mice, and the age
+of a living mouse advances deterministically, so the survival of a given mouse over weeks
+$t_0+1,\dots,t_0+u$ is the product of independent survivals with probabilities $1-p(a+1),\dots,1-p(a+u)$. A pup
+born in week $u$ has age $1$ at its first death draw, in week $u$ itself.
+\end{proof}
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{The switch lemma: a fertile capacity without resources}
+\label{sec:app-switch}
+
+\begin{applem}[switch]\label{lem:app-switch}
+Assume $\gamma>0$ and (A1). Let
+\[
+  M:=m_c+\Bigl\lceil\frac{1+r}{\gamma}\Bigr\rceil,\qquad C_M:=(M-1)\,|G| .
+\]
+Then, deterministically, in every week:
+\begin{itemize}
+\item[(a)] after (W3), every weaned mouse in a cell holding at least $M$ weaned mice has $s=0$;
+\item[(b)] after (W3), at most $M-1$ weaned mice per cell, hence at most $C_M$ in the arena, have $s>0$;
+\item[(c)] at most $C_M$ females conceive, and the expected number of conceptions, given the history up to (W3),
+is at most $p_0C_M$;
+\item[(d)] under (A3), for every $t\ge0$ there are at most $C_M$ pregnant females with each counter value
+$j\in\{1,\dots,g_0\}$ at the end of week $t$; consequently $B_{t+1}\le\apB:=\xi_{\max}C_M$ and
+$\apE B_{t+1}\le\beta:=q\,\bar\xi\,p_0\,C_M$.
+\end{itemize}
+\end{applem}
+
+\begin{proof}
+(a) If $m_i\ge M$ then $\gamma(m_i-m_c)\ge\gamma\lceil(1+r)/\gamma\rceil\ge1+r$, and since $s_i\le1$,
+$s_i+r-\gamma(m_i-m_c)\le0$; the projection gives $s_i=0$. (b) A cell either holds at least $M$ weaned mice, all
+with $s=0$ by (a), or at most $M-1$. (c) By (A1) every female that can conceive is weaned, and she conceives with
+probability $p_0s_fs_m\le p_0s_f$, which is zero unless $s_f>0$; apply (b). (d) A pregnant female with counter
+$g_0$ at the end of week $t$ conceived in week $t$; one with counter $j<g_0$ is a survivor of those with counter
+$j+1$ at the end of week $t-1$. By (A3) and (c), induction on $t$ gives the first claim. The births of week $t+1$
+are the surviving pups of the females with counter $1$ at the end of week $t$, at most $C_M$ litters of at most
+$\xi_{\max}$ pups. For the expectation: these females conceived in week $t+1-g_0$ (there are none if
+$t+1\le g_0$); the litter size is drawn at conception independently of everything else, in particular of the
+mother's survival to term, so $\apE B_{t+1}=q\,\bar\xi\,\apE[\#\{\text{conceptions of week }t+1-g_0\text{ that
+reach term}\}]\le q\bar\xi p_0C_M$ by (c).
+\end{proof}
+
+For the reference parameters $(1+r)/\gamma=6.67$, so $M=23$, $C_M=19\,800$, $\apB=198\,000$ and
+$\beta\approx1.09\times10^4$ per week. The margin in (a) is $\gamma(M-m_c)-(1+r)=0.049$, so no rounding issue
+arises in floating point.
+
+The lemma uses three properties and nothing else: the state is bounded, $s\le1$; damage grows without bound with
+the excess occupancy, with a positive coefficient $\gamma$; and conception vanishes when $s_f=0$ (rule~2).
+Movement, affinities, mortality, gestation and the nest period enter only through (A1). If conception had a floor,
+$p_0(s_fs_m+\epsilon_0)$, or if $\gamma=0$, the lemma would be void.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Abundance is bounded in proportion to the arena}
+\label{sec:app-abundance}
+
+\begin{appthm}[abundance]\label{thm:app-abundance}
+Assume $\gamma>0$ and (A1)--(A3), and let the founders have ages $a_1^0,\dots,a_{N_0}^0$. For every $t\ge0$,
+\begin{equation}
+  \apE N_t\;\le\;\sum_{i=1}^{N_0}\frac{S_\mu(a_i^0+t)}{S_\mu(a_i^0)}+\beta\sum_{j=1}^{t}S_\mu(j)
+  \;\le\;N_0+\beta\,\apLE,
+  \label{eq:app-abundance}
+\end{equation}
+where $\beta=q\,\bar\xi\,p_0\,(M-1)\,|G|$.
+In particular $\apP(N_t\ge x)\le(N_0+\beta\apLE)/x$. The bound does not depend on $\alpha$, $\eta$, $\delta$, the
+initial positions, the gestation length or the nest period, and holds for any movement rule whatsoever. At fixed
+initial density, $N_0\propto|G|$, it is proportional to $|G|$.
+\end{appthm}
+
+\begin{proof}
+A mouse alive at the end of week $t$ is either a founder or a pup born in some week $u\in\{1,\dots,t\}$. By
+Lemma~\ref{lem:app-deaths}, founder $i$ is alive at $t$ with probability $S_\mu(a_i^0+t)/S_\mu(a_i^0)\le1$, and
+each of the $B_u$ pups born in week $u$ is alive at $t$ with probability $S_\mu(t-u+1)$ conditionally on the
+history up to its birth, which contains $B_u$. Taking expectations,
+$\apE N_t=\sum_i S_\mu(a_i^0+t)/S_\mu(a_i^0)+\sum_{u=1}^{t}\apE[B_u]\,S_\mu(t-u+1)$, and Lemma~\ref{lem:app-switch}(d)
+gives $\apE B_u\le\beta$. The tail bound is Markov's inequality.
+\end{proof}
+
+For the reference parameters $\beta\,\apLE\approx9.6\times10^5$, against a spatial capacity $m_c|G|=14\,400$ and
+observed peaks of the order of $10^3$: the constant is two to three orders of magnitude too large. What the theorem
+does establish is qualitative. The model has a carrying capacity without any resource limitation, set by the
+crowding rule alone; it is extensive in the area; and it is the same for every $\alpha\ge0$, so attraction cannot
+be what bounds the colony. The bound grows like $|G|\,(m_c+(1+r)/\gamma)$ as $\gamma\to0$ and becomes void at
+$\gamma=0$.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Extinction is almost sure}
+\label{sec:app-extinction}
+
+\begin{appthm}[extinction]\label{thm:app-extinction}
+Assume $\gamma>0$ and (A1)--(A3), with any $r\ge0$, $\alpha\ge0$ and $\mu\in[0,1)$, and consider the process
+without a population cap. Then $\apP(\Text<\infty)=1$, and there is $\theta>0$ with $\apE e^{\theta\Text}<\infty$.
+Explicitly, let $\lambda=1-\appmin$, $C=2\lambda\apB/\appmin$, $\rho=(1+\lambda)/2$, $\varepsilon=\appmin^{\,C+\apB}$
+and, for $\rho e^\theta<1$ and $n\ge0$,
+\[
+  K(\theta,n)=1+\frac{(e^\theta-1)\,n/C}{1-\rho e^\theta},\qquad
+  Q(\theta)=e^\theta(1-\varepsilon)\,K(\theta,C+\apB).
+\]
+For every $\theta>0$ with $\rho e^\theta<1$ and $Q(\theta)<1$ (such $\theta$ exist because $Q(\theta)\to1-\varepsilon$
+as $\theta\to0$),
+\[
+  \apE e^{\theta\Text}\le\frac{e^\theta K(\theta,N_0)}{1-Q(\theta)} .
+\]
+\end{appthm}
+
+\begin{proof}
+\emph{Step 1: drift.} By Lemma~\ref{lem:app-switch}(d) the population just before the deaths of week $t+1$ is at
+most $N_t+\apB$, and by Lemma~\ref{lem:app-deaths} each of these mice dies independently with probability at least
+$\appmin$. Hence $\apE[N_{t+1}\mid\mathcal F_t]\le\lambda(N_t+\apB)$. If $N_t>C$ then
+$\lambda\apB=(1-\lambda)C/2<(1-\lambda)N_t/2$, so $\apE[N_{t+1}\mid\mathcal F_t]\le\rho N_t$.
+
+\emph{Step 2: return to a bounded set.} Let $\tau=\inf\{t\ge0:N_t\le C\}$. By Step~1,
+$V_t=\rho^{-(t\wedge\tau)}N_{t\wedge\tau}$ is a non-negative supermartingale, so $\apE V_t\le N_0$; since
+$V_t=\rho^{-t}N_t>\rho^{-t}C$ on $\{\tau>t\}$, we get $\apP(\tau>t)\le(N_0/C)\rho^t$. Summation by parts gives, for
+$\rho e^\theta<1$, $\apE e^{\theta\tau}\le1+(e^\theta-1)\sum_{t\ge0}e^{\theta t}\apP(\tau>t)\le K(\theta,N_0)$. All
+the states visited satisfy Lemma~\ref{lem:app-switch}(d), so by the Markov property the same bound holds from any
+later time, with $N_0$ replaced by the population at that time.
+
+\emph{Step 3: cycles.} Let $\sigma_0=\tau$ and $\sigma_{k+1}=\inf\{t\ge\sigma_k+1:N_t\le C\}$; these are stopping
+times. At $\sigma_k$ we have $N\le C$, so the population before the deaths of week $\sigma_k+1$ is at most
+$C+\apB$ and all of it dies in that week with probability at least $\varepsilon$, conditionally on
+$\mathcal F_{\sigma_k}$. Otherwise $N_{\sigma_k+1}\le C+\apB$ and, by Step~2 and the strong Markov property,
+$\Lambda_k=\sigma_{k+1}-\sigma_k-1$ satisfies $\apE[e^{\theta\Lambda_k}\mid\mathcal F_{\sigma_k+1}]\le
+K(\theta,C+\apB)$. Let $\kappa$ be the first $k$ with $N_{\sigma_k+1}=0$, so that $\Text=\sigma_\kappa+1$, and let
+$Z_k=e^{\theta\sigma_k}\apind\{\kappa\ge k\}$. Conditioning first on $\mathcal F_{\sigma_k+1}$ and then on
+$\mathcal F_{\sigma_k}$,
+\[
+  \apE[Z_{k+1}\mid\mathcal F_{\sigma_k}]
+  =Z_k\,e^{\theta}\,\apE\bigl[\apind\{N_{\sigma_k+1}>0\}\,
+    \apE[e^{\theta\Lambda_k}\mid\mathcal F_{\sigma_k+1}]\bigm|\mathcal F_{\sigma_k}\bigr]\le Q(\theta)\,Z_k .
+\]
+Hence $\apE Z_k\le Q(\theta)^k\apE e^{\theta\sigma_0}\le Q(\theta)^kK(\theta,N_0)$, and
+$\apE e^{\theta\Text}=\sum_k\apE[e^{\theta(\sigma_k+1)}\apind\{\kappa=k\}]\le e^\theta\sum_k\apE Z_k$, which is the
+bound stated. A finite exponential moment implies $\Text<\infty$ almost surely.
+\end{proof}
+
+\paragraph{Remarks on the hypotheses}
+\begin{itemize}
+\item \emph{Background mortality.} The proof needs only $\appmin>0$, which logistic senescence alone provides
+($h(1)>0$). A background mortality $\mu>0$ changes nothing in the argument; it raises $\appmin$ to at least $\mu$
+and lowers $\apLE$, so it only improves the constants.
+\item \emph{Gestation.} Gestation is handled by keeping the counters and litter sizes in the state
+(\ref{sec:app-chain}); it enters the bounds only through Lemma~\ref{lem:app-switch}(d).
+\item \emph{Recovery.} Theorems~\ref{thm:app-abundance} and~\ref{thm:app-extinction} hold for every $r\ge0$, not
+only for $r\ll\gamma$; $r$ enters only through $M$. A positive $r$ destroys the absorption of the sterile state
+$s=0$ of an individual (\ref{sec:app-irrev}), but not that of the empty colony, which is what the theorem
+uses. The condition $r\ll\gamma$ is therefore not needed for eventual extinction; it matters for how and when the
+colony dies (\ref{sec:app-open}).
+\item \emph{The constants.} For the reference parameters $C\approx1.3\times10^8$ and
+$\log_{10}\varepsilon\approx-3.3\times10^8$ (with $\mu=0$, $C\approx2.2\times10^{13}$ and
+$\log_{10}\varepsilon\approx-1.7\times10^{14}$). The theorem certifies finiteness and nothing more: it cannot tell
+an extinction time of $160$ weeks from one of $10^{10^8}$ weeks. Nor does it distinguish the rules: it holds with
+short life and with $\alpha=0$. The runs of the $\alpha=0$ arm of the main text that are stopped at the population
+cap would, without the cap, go extinct almost surely; the theorem says nothing about when. (This does not apply to
+the $\gamma=0$ arm, for which see \ref{sec:app-nodamage}.)
+\item \emph{The implemented cap.} A simulation stops when $N_t$ exceeds a cap. Theorem~\ref{thm:app-abundance}
+does not make that event improbable at the cap used, because its constant is too large; whether the cap is reached
+is an empirical question, answered in the main text.
+\end{itemize}
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Irreversible damage: the sterile phase}
+\label{sec:app-irrev}
+
+\begin{appprop}[ratchet, $r=0$]\label{prop:app-ratchet}
+Let $r=0$. (a) Along the life of every mouse, $t\mapsto s_i(t)$ is non-increasing. (b) The largest state in the
+colony, $s^*(t)=\max\{s_i:i\text{ alive at the end of week }t\}$, is non-increasing in $t$. (c) A mouse with
+$s_i=0$ never conceives or sires again, and a pup has $s>0$ only if its mother had $s>0$ when it was born.
+(d) Let $\Sigma$ be the set of states with no pregnant female in which either every female of age at most $\aprep$
+or every male of age at most $\aprep$ has $s=0$. Then $\Sigma$ is absorbing, no birth occurs after the stopping
+time $\sigma=\inf\{t:X_t\in\Sigma\}$, and $t_{\rm last}\le\sigma\le\Text$, where $t_{\rm last}$ is the last week
+with a birth.
+\end{appprop}
+
+\begin{proof}
+(a) With $r=0$, (W3) adds $-\gamma(m_i-m_c)_+\le0$ and the projection preserves order. (b) Surviving mice do not
+increase by (a), and a pup born in week $t$ receives its mother's state after (W3) of week $t$, which is at most
+her state at the end of week $t-1$, hence at most $s^*(t-1)$. (c) follows from (a), rule~2 and (W5). (d) If
+$X_t\in\Sigma$, no female delivers in week $t+1$. Suppose every female of age at most $\aprep$ has $s=0$ (the male
+case is identical). The females that are eligible in week $t+1$ had age at most $\aprep$ at the end of week $t$, so
+they have $s=0$ by (a) and none conceives. Hence no mouse is added, all states stay at $0$, and $X_{t+1}\in\Sigma$.
+The empty colony belongs to $\Sigma$, so $\sigma\le\Text$.
+\end{proof}
+
+\begin{appprop}[sterile phase]\label{prop:app-sterile}
+Let $r=0$ and assume (A2). Conditionally on $\mathcal F_\sigma$, let the $N_\sigma$ mice alive at $\sigma$ have
+ages $a_1,\dots,a_{N_\sigma}$. Then $\Text=\sigma+\max_iR_i$ (zero if $N_\sigma=0$), where the residual life spans
+$R_i$ are independent with $\apP(R_i>u)=S_\mu(a_i+u)/S_\mu(a_i)$. Moreover:
+\begin{itemize}
+\item[(a)] $\apE[\Text-\sigma\mid\mathcal F_\sigma]\le\apmax+\sqrt{(2/k)\ln^+\bigl(N_\sigma S_\mu(\apmax)\bigr)}
++1+(1-e^{-k})^{-1}$;
+\item[(b)] if the youngest mouse at $\sigma$ has age $a_y$, then for every $u\le\apmax-a_y-d$, with
+$d=\lceil k^{-1}\ln\bigl(2/(1-e^{-k})\bigr)\rceil$,
+$\apP(\Text-\sigma>u\mid\mathcal F_\sigma)\ge\tfrac12(1-\mu)^u$.
+\end{itemize}
+For $k=0.15$ and $\apmax=120$: $d=18$, $\sqrt{2/k}=3.65$, $1+(1-e^{-k})^{-1}=8.18$ and $S_\mu(\apmax)\le2.9\times10^{-3}$.
+\end{appprop}
+
+\begin{proof}
+No mouse is added after $\sigma$ (Proposition~\ref{prop:app-ratchet}), so $\Text-\sigma$ is the largest residual
+life span of the mice alive at $\sigma$; their law is Lemma~\ref{lem:app-deaths}.
+
+(a) Since $h$ is increasing, $S_\mu(a+u)/S_\mu(a)=\prod_{j=1}^u(1-p(a+j))\le\prod_{j=1}^u(1-p(j))=S_\mu(u)$, so
+each $R_i$ is stochastically smaller than a life span $R$ with $\apP(R>u)=S_\mu(u)$. Hence
+$\apE\max_iR_i\le\sum_{u\ge0}\min\{1,N_\sigma S_\mu(u)\}$. The first $\apmax$ terms are at most $1$. For
+$u=\apmax+v$, $1-h(\apmax+j)=(1+e^{kj})^{-1}\le e^{-kj}$ gives $S_\mu(\apmax+v)\le S_\mu(\apmax)e^{-kv(v+1)/2}$.
+Let $b_v=N_\sigma S_\mu(\apmax)e^{-kv(v+1)/2}$ and $v_0=\lceil\sqrt{(2/k)\ln^+(N_\sigma S_\mu(\apmax))}\rceil$.
+Then $b_{v_0}\le1$, $b_{v+1}/b_v\le e^{-k}$, so $\sum_{v\ge v_0}b_v\le(1-e^{-k})^{-1}$, while the $v_0$ terms with
+$v<v_0$ contribute at most $v_0$.
+
+(b) Let $R_y$ be the residual life of the youngest mouse. Since $1-\prod(1-x_j)\le\sum x_j$,
+$\apP(R_y>u)=(1-\mu)^u\prod_{j=1}^u(1-h(a_y+j))\ge(1-\mu)^u\bigl(1-\sum_{j=1}^uh(a_y+j)\bigr)$, and
+$h(b)\le e^{-k(\apmax-b)}$ gives $\sum_{j=1}^uh(a_y+j)\le e^{-k(\apmax-a_y-u)}/(1-e^{-k})\le\tfrac12$ when
+$\apmax-a_y-u\ge d$. Finally $\Text-\sigma\ge R_y$.
+\end{proof}
+
+Proposition~\ref{prop:app-sterile} is where rule~3 enters the mathematics. Once the colony is sterile, it is a pure
+death process whose duration is set by senescence: by (b), a colony whose youngest member is $a_y$ weeks old at
+$\sigma$ survives, with probability at least about one half, for another $\apmax-a_y-18$ weeks (times the factor
+$(1-\mu)^u$, which is $0.74$ for $u=100$ at $\mu=0.003$). With long life, sterile mice therefore remain in the
+arena, and in their cells, for up to about a hundred weeks after the end of breeding; with short life they do not.
+This is a statement about the duration of the decline, not a proof that long life is necessary
+(\ref{sec:app-open}).
+
+\begin{appprop}[what positive recovery changes]\label{prop:app-leak}
+Let $r\ge0$.
+\begin{itemize}
+\item[(a)] In any week, $s_i$ increases only if $m_i<m_c+r/\gamma$; if $r<\gamma$, only if $m_i\le m_c$.
+\item[(b)] If $s_i=0$ after (W3) of week $t_0$, then $s_i\le ru$ after (W3) of week $t_0+u$.
+\item[(c)] A female with $s=0$ after (W3) of week $t_0$, of age $a_0\ge\apmin$, has an expected number of conceptions
+after week $t_0$ of at most $\tfrac12p_0r(\aprep-a_0)(\aprep-a_0+1)$, and an expected number of daughters of at most
+\[
+  \mathcal R_{\rm leak}:=\frac{q\bar\xi}{2}\,p_0\,r\,\frac{T_f(T_f+1)}{2},\qquad T_f=\aprep-\apmin,
+\]
+even if she is never crowded again and her mates have $s=1$.
+\end{itemize}
+\end{appprop}
+
+\begin{proof}
+(a) The increment in (W3) is $r-\gamma(m_i-m_c)_+$. (b) Each week adds at most $r$. (c) In week $t_0+u$ she is
+eligible only if $a_0+u\le\aprep$, and, given the past, she conceives with probability at most $p_0\cdot ru\cdot1$
+by (b). Summing over $u=1,\dots,\aprep-a_0$ bounds the expected conceptions; each conception yields at most
+$q\bar\xi/2$ daughters in expectation, independently of the conception itself.
+\end{proof}
+
+For the reference parameters $rT_f=0.074$ (the largest state a sterilised mouse can regain before it stops
+breeding), the expected number of conceptions after sterilisation at age $6$ is at most $0.29$, and
+$\mathcal R_{\rm leak}\le0.76$. One generation of recovery is thus subcritical, but only just:
+$\mathcal R_{\rm leak}<1$ if and only if $r<4/(q\bar\xi p_0T_f(T_f+1))\approx1.3\times10^{-3}$. We do not control
+further generations, because the daughters of a recovered female start from her state and recover in turn, so the
+bound per generation grows. For $r>0$ the set $\Sigma$ of Proposition~\ref{prop:app-ratchet} is not absorbing, and we
+have no rigorous substitute for Propositions~\ref{prop:app-ratchet}(d) and~\ref{prop:app-sterile}. Note that the
+natural scale in (c) is $rT_f$, the recovery accumulated over a reproductive life, rather than $r/\gamma$; $\gamma$
+enters only through (a): with $r<\gamma$, recovery requires an uncrowded cell.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Without damage the colony can grow for ever}
+\label{sec:app-nodamage}
+
+\begin{appprop}[removing rule 2]\label{prop:app-rule2}
+Suppose conception has probability $p_0$ whatever the states (and pup survival is $q$, as in the model). Then the
+law of the process with the states $s$ deleted (cells, ages, sexes, counters, litters and affinities) does not
+depend on $\gamma$, $m_c$ or $r$; in particular it is the same as with $\gamma=0$.
+\end{appprop}
+
+\begin{proof}
+With these rules no transition probability of (W1), (W2) and (W4)--(W7) involves $s$, so the process without $s$
+is itself a Markov chain whose kernel does not involve $(\gamma,m_c,r)$.
+\end{proof}
+
+Removing rule~2 and removing rule~1 therefore produce the same population dynamics; whatever holds for $\gamma=0$
+holds for the model without rule~2. The next theorem shows, for a variant, that this dynamics survives with positive
+probability.
+
+\begin{appdefn}[panmictic mating]
+The \emph{panmictic variant} is the model with step (W4) replaced by: each female with $\apmin\le a_i\le\aprep$
+and $g_i=0$ mates with a male drawn uniformly among all males of the colony with $\apmin\le a\le\aprep$, if there is
+at least one, and conceives with probability $p_0s_fs_m$.
+\end{appdefn}
+
+With $\gamma=0$ and initial states $s\equiv1$, every state stays equal to $1$ (step (W3) gives $\apclip(1+r)=1$ and
+pups copy their mother), so in the panmictic variant a female conceives with probability $p_0$ in every week in
+which she is eligible and some male of reproductive age is alive; cells and affinities are then irrelevant.
+Consider the \emph{female line}: a female that conceives with probability $p_0$ in every eligible week regardless
+of males, with all other demographic rules unchanged. Let $m(t)$ be the expected number of daughters (surviving
+female pups) she bears in the $t$-th week after her own birth, $R_0=\sum_tm(t)$, and $\rho>0$ the root of
+$\sum_{t\ge1}m(t)\rho^{-t}=1$; $\rho>1$ if and only if $R_0>1$.
+
+\begin{appthm}[survival without damage, panmictic]\label{thm:app-panmictic}
+In the panmictic variant, let $\gamma=0$, initial states $s\equiv1$, any $r\ge0$, $\alpha\ge0$, and assume (A1),
+(A2) and $R_0>1$. Suppose that $X_0$ has no pregnant female and contains two females $f_*$ and $f_g$ and a male
+$m_g$ such that $a(f_*)\le\aprep$, $\apmin\le a(f_g)\le\aprep$ and $\apmin\le a(m_g)\le\aprep-\apmin-g_0+1$, and
+that $2\apmin+g_0\le\aprep$. Then, with positive probability, the colony never goes extinct and
+$\liminf_t\rho^{-t}N_t>0$.
+\end{appthm}
+
+For the reference parameters $R_0=14.9$ and $\rho=1.1015$ per week, a doubling time of $50$ days ($R_0=17.1$ and
+$48.7$ days for $\mu=0$; $R_0=12.0$ and $52.9$ days for $\mu=0.008$); $R_0>1$ for all $\mu<0.095$ per week. The
+lattice model with $\gamma=0$ doubles in about $53$ days (main text), so finding a mate in the cell costs little.
+The initial condition of the main text satisfies the age conditions except on an event of probability below
+$10^{-270}$ (all mice of one sex aged $4$ or $5$ weeks).
+
+\begin{proof}
+\emph{Coupling.} Label mice by their genealogy (founder, then the week of birth and rank within the litter at each
+generation) and attach to each label independent random variables: a uniform for conception in each week, the litter
+size, the survival and sex of each pup, and a uniform for death in each week. Build from them the panmictic process
+$X$ and an auxiliary process $Y$ that differs from $X$ only in that females conceive when their uniform is below
+$p_0$ \emph{whether or not} a male of reproductive age exists. Let $A_t$ be the event that no male of age in
+$[\apmin,\aprep]$ is alive at step (W4) of week $t$. Two facts follow by induction on $t$. (i) If $Y$ and $X$ start
+from the same state, they coincide up to time $t$ on $A_1^c\cap\dots\cap A_t^c$ (computed for $Y$). (ii) If
+$X$ starts from a state containing (as labelled mice) the state from which $X'$ starts, then $X_t\supseteq X'_t$ for
+all $t$, because a male alive in $X'$ is alive in $X$, so every conception in $X'$ also occurs in $X$.
+
+\emph{The female line is supercritical.} In $Y$ the females form a multitype Galton--Watson process $Z$: the type
+of a female at the end of a week is (age, counter, litter size), and her offspring one week later are herself in
+her new type, if she survives, and her surviving female pups; offspring numbers are bounded by $1+\xi_{\max}$. Drop
+the types from which no daughter can be produced (non-pregnant females older than $\aprep$); the remaining types
+reachable from the newborn type $(1,0,0)$ form one irreducible class, which contains the type of $f_*$. It is
+aperiodic: a daughter born to a female that conceives at age $a$ has the newborn type $a+g_0$ weeks after her
+mother, and $a$ ranges over consecutive integers. The expected number $u(t)$ of newborn-type females at time $t$
+descending from one newborn solves the renewal equation $u(t)=\apind\{t=0\}+\sum_{s\ge1}m(s)u(t-s)$, so by the
+renewal theorem $u(t)\rho^{-t}$ converges to a positive constant; for an irreducible mean matrix every entry of its
+$t$-th power grows at the rate of its spectral radius, which is therefore $\rho>1$. By the Kesten--Stigum theorem
+\cite{KestenStigum1966,AthreyaNey1972} (its moment condition holds because offspring are bounded), $Z$ survives
+with positive probability from $\{f_*\}$, and on survival $Z_t(\tau)\rho^{-t}\to W v(\tau)$ for every type $\tau$
+of the class, with $v>0$ and $W>0$ almost surely. In particular the number $D_t$ of deliveries in week $t$ (females
+with counter $1$ at the end of week $t-1$) satisfies $\liminf_tD_t\rho^{-t}>0$ on survival.
+
+\emph{Males are eventually always present.} Let $\mathcal Z$ be the genealogy of $Z$, including for each delivery
+$k$ its litter size $\ell_k$ and its number $f_k$ of surviving female pups. Given $\mathcal Z$, the other
+$\ell_k-f_k$ pups of delivery $k$ are surviving males independently with probability $c_m=(q/2)/(1-q/2)$, and
+survive their first $\apmin$ weeks independently with probability $S_\mu(\apmin)$. A male born in week $t-\apmin$ is
+of reproductive age in week $t$, so
+\[
+  \apP(A_t\mid\mathcal Z)\le\bigl(1-c_mS_\mu(\apmin)\bigr)^{D'_{t-\apmin}},
+\]
+where $D'_b$ is the number of deliveries $k$ of week $b$ with $f_k<\ell_k$.
+Given the past of $Z$, the indicators $\apind\{f_k<\ell_k\}$ of the $D_b$ deliveries of week $b$ are independent
+with mean at least $c_2=1-(q/2)^{\xi_{\min}}$ ($=0.936$ for $q=0.8$, $\xi_{\min}=3$). Hoeffding's inequality gives
+$\apP(D'_b<c_2D_b/2\mid\text{past})\le e^{-c_2^2D_b/2}$, which is summable on survival, so by the conditional
+Borel--Cantelli lemma $D'_b\ge c_2D_b/2$ for all large $b$, almost surely on survival. Then
+$\sum_t\apP(A_t\mid\mathcal Z)<\infty$, hence $\apE[\sum_t\apind_{A_t}\mid\mathcal Z]<\infty$ and only finitely many
+$A_t$ occur, almost surely on the survival event $S_Z$ of $Z$.
+
+\emph{A good state.} Let $E=S_Z\cap\bigcap_{t\ge1}A_t^c$. By the previous step,
+$\apP_{\{f_*\}}(S_Z\cap\bigcap_{t>t_0}A_t^c)>0$ for some $t_0$. $Y$ is a Markov chain on a countable space
+(finite collections of typed mice, males older than $\aprep$ dropped), and $S_Z\cap\bigcap_{t>t_0}A_t^c$ is the
+event $E$ shifted by $t_0$. By the Markov property at $t_0$ there is a state $z$ with
+$\apP_{\{f_*\}}(Y_{t_0}=z)>0$ and $\apP_z(E)>0$. By fact (i), $X$ started from $z$ survives and grows as
+$\rho^t$ on $E$.
+
+\emph{Reaching the good state.} Start $X$ from $X_0$. The female $f_g$ and the male $m_g$ maintain a chain of
+\emph{guardians}: $f_g$ conceives in week $1$, which needs $m_g$ of reproductive age then; her litter, born in week
+$b_1=1+g_0$, contains a surviving son and a surviving daughter; the daughter conceives at age $\apmin$, in week
+$b_1+\apmin$, and so on. The son born in week $b_j$ is of reproductive age in weeks $b_j+\apmin,\dots,b_j+\aprep$,
+the next son becomes so in week $b_j+2\apmin+g_0\le b_j+\aprep$, and $m_g$ covers weeks $1,\dots,b_1+\apmin-1$
+because $a(m_g)+g_0+\apmin-1\le\aprep$. Requiring all guardians to survive the finitely many weeks up to $t_0$, this
+is an event of positive probability that depends only on the variables of the guardians' labels, and on it a male of
+reproductive age is alive in every week $1,\dots,t_0$. The event $\{Y_{t_0}=z\}$, for $Y$ started from $\{f_*\}$,
+depends only on the variables of the labels descending from $f_*$, so the two events are independent and their
+intersection has positive probability. On it, the descendants of $f_*$ evolve in $X$ exactly as in $Y$ up to $t_0$
+(fact (i), with males supplied by the guardians), so $X_{t_0}\supseteq z$. By the Markov property and fact (ii),
+$\apP(X\text{ survives and }\liminf\rho^{-t}N_t>0)\ge\apP(\text{guardians})\,\apP_{\{f_*\}}(Y_{t_0}=z)\,\apP_z(E)>0$.
+\end{proof}
+
+\begin{appconj}[lattice]\label{conj:app-lattice}
+In the lattice model with $\gamma=0$ (or without rule~2), for every $\alpha\ge0$, the colony survives with positive
+probability and grows exponentially on survival.
+\end{appconj}
+
+The obstacle is mate finding: on the lattice a female conceives only if a male shares her cell, which couples the
+fate of every lineage to the positions of the others, and with $\alpha>0$ also to the history of affinities, so
+that no branching structure is available. The evidence is numerical: in the $\gamma=0$ arm and in the arm without
+rule~2, every run reaches the population cap (main text), at a growth rate close to the panmictic $\rho$.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{What is not proved}
+\label{sec:app-open}
+
+\paragraph{The time scale of the collapse} Theorem~\ref{thm:app-extinction} is purely qualitative and holds for
+every $\gamma>0$, every $r\ge0$, every $\alpha\ge0$ and short life as well. The observed extinction times, of the
+order of $160$ weeks, and the shape of the decline are not consequences of any result here. Whether, at fixed
+initial density, the extinction time grows at most logarithmically with the area (collapse) or exponentially
+(metastable persistence), and where the boundary between the two regimes lies, is open; the size series of the
+main text addresses it empirically.
+
+\paragraph{Necessity of long life} The arguments above do not show that long life is necessary.
+Theorems~\ref{thm:app-abundance} and~\ref{thm:app-extinction} hold with $\apmax=60$, and the short-life arm of the
+main text does go extinct; what it fails is the abrupt end of births. Proposition~\ref{prop:app-sterile} suggests
+why: with long life, sterile adults keep the cells crowded for about $\apmax$ weeks after breeding stops, so that
+mice maturing in those cells are damaged as soon as they are weaned; with short life the sterile cohort disappears
+within a few tens of weeks and the remaining fertile mice breed again. Making this argument rigorous would require
+controlling the spatial correlation between sterile adults and maturing juveniles, which we cannot do.
+
+\paragraph{The regime $r\ll\gamma$} For $r=0$ the sterile phase is absorbing (Propositions~\ref{prop:app-ratchet}
+and~\ref{prop:app-sterile}). For $r>0$, Proposition~\ref{prop:app-leak} bounds the recovery of a single sterile
+mouse over one generation; it does not exclude renewed breeding by the descendants of recovered mice. That
+renewed breeding appears when $r$ is of order $10^{-2}$ and is negligible at $r=10^{-3}$ is a numerical observation
+(main text).
+
+\paragraph{Attraction} No result here involves $\alpha$: all hold uniformly in it. That attraction makes the
+colony collapse below its spatial capacity, with free space left, is an empirical finding of the main text.
+
+% ------------------------------------------------------------------------------------------------------
+% Bibliography keys used above (to be added to refs.bib):
+%   AthreyaNey1972: K. B. Athreya, P. E. Ney, Branching Processes, Springer, Berlin, 1972.
+%   KestenStigum1966: H. Kesten, B. P. Stigum, A limit theorem for multidimensional Galton-Watson processes,
+%                     Ann. Math. Statist. 37 (1966) 1211-1223.
+% ------------------------------------------------------------------------------------------------------

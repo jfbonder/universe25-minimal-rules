@@ -1,0 +1,47 @@
+% Supplementary Data of the manuscript (main.tex). D1: ODD protocol; D2: patterns and criteria; D3: ensemble results;
+% D4: analysis plan and deviations.
+% Build with ./build.sh.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\input{preamble}
+\usepackage{amsthm}
+
+\journal{Ecological Modelling}
+
+% Sections are D1, D2, ...
+\renewcommand{\thesection}{D\arabic{section}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thetable}{D\arabic{table}}
+\renewcommand{\thefigure}{D\arabic{figure}}
+
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary Data for ``A minimal set of local rules for the rise and collapse of Calhoun's
+Universe~25'': model description and simulation results}
+\author{Juli\'an Fern\'andez Bonder}
+\ead{jfbonder@dm.uba.ar}
+\affiliation{organization={Departamento de Matemática, FCEN, Universidad de Buenos Aires, and Instituto de
+Cálculo, UBA--CONICET},
+  city={Buenos Aires},
+  country={Argentina}}
+
+\begin{abstract}
+This document gives the full description of the agent-based model of the main text \citep{FernandezBonderA} and
+the details of the simulation study. Section~D1 describes the model with the ODD protocol, with every parameter
+value. Section~D2 gives the patterns and their criteria as implemented in the frozen evaluator. Section~D3 gives
+the results of every production ensemble. Section~D4 gives the registered analysis plan, the outcomes of its
+hypotheses and the deviations from it (none).
+\end{abstract}
+\end{frontmatter}
+
+\input{appendix_odd}
+\input{appendix_criteria}
+\input{appendix_ensembles}
+\input{appendix_deviations}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

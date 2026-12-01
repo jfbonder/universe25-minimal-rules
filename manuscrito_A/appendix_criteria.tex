@@ -1,0 +1,130 @@
+% Supplementary Data section: patterns and criteria. Source of truth: the frozen evaluator u25/objectives_A.py
+% (SHA-256 0bb097c205f20ceef6fe64f006f32bf283adfb94843a8eb9c02314ebdc1e639a) and the registered plan
+% docs/analysis_plan_A.md (section 3). Where the two differ, the evaluator is what was run; the differences are listed
+% at the end of the section.
+\section{Patterns and criteria}
+\label{sec:sm-criteria}
+
+Every run is scored by a single evaluator, frozen before the production runs (SHA-256
+\texttt{0bb097c2\ldots e639a}) and registered with the analysis plan (Section~\ref{sec:sm-deviations}). This
+section gives its criteria in full. The evaluator uses only the weekly series of the run: the population $N(t)$,
+births, the number of reproductive females, the number of females, the age of the youngest mouse and the fraction
+of occupied cells.
+
+\paragraph{Definitions} $\Npk=\max_tN(t)$ (raw series). $\tpk$ is the week of the maximum of $N$ smoothed by a
+centred 5-week moving average (window truncated at the ends of the series). $\Kg=m_cL^2$. $B_4(t)$ is the number of
+births in the 4 weeks ending at $t$, and $t_{B\max}=\arg\max B_4$. $t_{99}$ is the first week in which the
+cumulative number of births reaches 99\,\% of the total of the run. $\Text$ is the first week with $N=0$, and
+$t_{\rm end}=\Text-1$ the last week with live mice (the last recorded week if the run does not go extinct).
+$f_0$ is the fraction of empty cells at $\tpk$. $T=2000$ weeks.
+
+\begin{table}[!p]
+\centering
+\caption{Patterns and their criteria, as implemented in the frozen evaluator. PASS and MARG are the full and the
+marginal grade; any other outcome is FAIL. Anti-patterns are TRIGGERED or CLEAR. NA and ERR (an error in the
+evaluation) never count as a pass. Universe~25: \citet{Calhoun1973}; the plan registers a value only for O8b.}
+\label{tab:sm-criteria}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\textwidth}{@{}l>{\hsize=1.15\hsize}Y>{\hsize=1.0\hsize}Y>{\hsize=0.8\hsize}Y>{\hsize=1.05\hsize}Y@{}}
+\toprule
+ID & Quantity and PASS & MARG & NA and other cases & Universe~25 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Essential patterns}}\\
+O4 & $\rho=\Npk/\Kg\le0.8$ and $f_0\ge0.10$ &
+  $\rho\le0.8$ and $0.05\le f_0<0.10$; or $0.8<\rho\le1$ and $f_0\ge0.10$ &
+  FAIL if at the cap; NA if occupancy not recorded &
+  2\,200 of 3\,840 places; empty nest boxes \\
+O5 & $\nu_5=N(t_{99})/\Npk\ge0.7$ and $\Delta_5=(t_{99}-\tpk)/\tpk\le0.5$ &
+  $\nu_5\ge0.5$ and $\Delta_5\le1$ &
+  FAIL if $t_{B\max}>\tpk$ (for both grades) or if there are no births &
+  last young about day 600; peak day 560 \\
+O6 & no post-peak rebound of amplitude $\ge0.1\Npk$, and $A_H\le0.10$ &
+  no rebound and $A_H\le0.25$ &
+  NA if $A_H$ cannot be computed &
+  no recovery \\
+O7 & $N(T)=0$; in the ensemble also $\Pext\ge0.9$ &
+  --- &
+  FAIL if not extinct by $T$ &
+  projected \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Essential anti-patterns (TRIGGERED fails the run)}}\\
+A1 & plateau: $\ge80\,\%$ of the weeks in $[\tpk,t_{\rm end}]$ with smoothed $N$ within $\pm10\,\%$ of $\Npk$,
+  $t_{\rm end}-\tpk\ge100$ and $\rho\ge0.8$ & --- & --- & --- \\
+A2 & renewed breeding: after $B_4$ first falls below 1\,\% of its maximum (from $t_{B\max}$), it returns
+  to $\ge10\,\%$; or $\ge2$ post-peak rebounds of $N$ & --- & FAIL (not CLEAR) if at the cap & --- \\
+A3 & late slowdown: per-capita fecundity falls to half its growth-phase level only after $\tpk+2$ & --- &
+  NA if no growth window & slowdown long before the peak \\
+A4 & $\ge50\,\%$ of post-peak deaths from social stress & --- & always CLEAR here (no social mortality) &
+  decline through ageing \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Desirable patterns (reported, never decisive)}}\\
+O8 & $(\Text-\tpk)/\tpk\ge1$ & $\ge0.5$ & NA if not extinct; FAIL if at the cap & about 2.2 (projected) \\
+O9 & first week $t>\tpk$ with $0<N\le0.05\Npk$: youngest mouse $\ge0.8\,(t-t_{99})$ weeks old, females
+  $>50\,\%$ & age condition only & NA if $N$ never in $(0,0.05\Npk]$ &
+  22 males, 100 females (day 1444) \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Held-out pattern (computed once, after all production runs)}}\\
+O8b & $\nu_{8b}=N(\tpk+\mathrm{round}(0.31\,\tpk))/\Npk\ge0.8$; $\nu_{8b}=0$ if extinct before that week &
+  $\ge0.6$ & NA if the run ends alive before that week & 0.93 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Rebounds and hysteresis (O6, A2)} Rebounds are counted on the smoothed $N$ for $\tpk<t\le t_{\rm
+end}$, with amplitude $0.1\Npk$. The count is the larger of two counts: peaks with prominence $\ge0.1\Npk$, and
+rises of more than $0.1\Npk$ above the running minimum (after each rise, a fall of $0.1\Npk$ is required before the
+next). The birth hysteresis $A_H$ compares per-capita births, $b=B_4/(4\max\{N,1\})$, on the way down with those on
+the way up at the levels $0.2$, $0.35$ and $0.5$ of $\Npk$. At each level, the rate on the way up is the one at the
+first week with $N\ge$ level; the rate on the way down is the mean over post-peak weeks with $N$ within
+$\pm0.05\Npk$ of the level, or, if there is none, the one at the post-peak week closest to it. $A_H$ is the mean of
+the three ratios (down/up); a level is skipped if it is never crossed on the way up or the rate there is zero.
+
+\paragraph{Late slowdown (A3)} Fecundity is $B_4/4$ per reproductive female. The growth window is $[t_1,t_2]$,
+with $t_1=\max\{1,\text{first week with }N\ge2N_0\}$ (if $N$ never doubles, the first week with births) and
+$t_2$ the first week after $t_1$ with $N\ge0.3\Npk$. $b_B$ is the median fecundity in the window. The halving time
+is the first week after $t_1$ that starts 4 consecutive weeks below $0.5\,b_B$ (weeks without reproductive
+females count as below). A3 is triggered if the halving time is later than $\tpk+2$, or if there is none and the
+run went extinct.
+
+\paragraph{Runs that reach the cap} A run is truncated if it exceeds the cap on the population (40\,000 at
+$L=30$, scaled with $L^2$) and is then stopped. Its post-peak course does not exist, so O5, O6, O7, O8, O9 and A2
+are FAIL. O4 is FAIL as well; A1 and A3 are evaluated on the recorded series. Only the arms without crowding damage
+and with conception independent of the state reached the cap (all 200 runs each; Section~\ref{sec:sm-ensembles}).
+
+\paragraph{Run status} A run \emph{passes} if O4--O7 are PASS and A1--A4 are CLEAR. It is \emph{marginal} if
+no essential pattern is FAIL, NA or ERR, no anti-pattern is triggered, and at least one is MARG. Every other run
+fails. Marginal grades are reported but never count as a pass.
+
+\paragraph{Ensemble criteria} The rate of a criterion is the number of PASS runs (CLEAR for A1--A4) over the $n$
+runs of the ensemble, with NA and ERR in the denominator; $\Pext$ is the rate of O7. Intervals are 95\,\% Wilson
+score intervals \citep{Wilson1927}. \emph{Joint criterion} (sufficiency): each of the eight essential criteria
+(O4--O7, A1--A4) has a Wilson lower bound $\ge0.8$, and $\Pext\ge0.9$. A lower bound $\ge0.8$ is the one-sided
+score test of $\pi\le0.8$ at level 0.025. \emph{Necessity}: an arm without one rule \emph{loses} an essential
+criterion if the Wilson upper bound of the arm is $<0.8$ and the 95\,\% Newcombe hybrid-score interval
+\citep{Newcombe1998} of (full model $-$ arm) excludes 0. For the arm without attraction only O4 is eligible.
+\emph{Null models} (exploratory): a criterion is \emph{generic} if its rate is $\ge0.8$ in at least two of the
+four null models, and a null model \emph{discriminates} on it under the same rule as for necessity.
+
+\paragraph{Implementation clarifications of the frozen evaluator (hash registered)} The plan copies its criteria from the
+evaluator, but in shorter form. The evaluator was run as frozen; the following details are in the code and are
+not stated, or stated differently, in the plan. None changes a criterion or threshold, and none was changed after
+the deposit.
+\begin{enumerate}
+\item O5: the condition $t_{B\max}\le\tpk$ is required for MARG as well as for PASS (the plan states it only for
+  PASS); a run without births is FAIL.
+\item O6: rebounds are counted by the two methods above, and the larger count is used. In $A_H$, if no
+  post-peak week lies within $\pm0.05\Npk$ of a level, the closest post-peak week is used (the plan mentions only
+  the average). O6 is NA if $A_H$ cannot be computed.
+\item A1: the duration condition is $t_{\rm end}-\tpk\ge100$ with $t_{\rm end}=\Text-1$ (the plan writes
+  $\Text-\tpk$, one week longer); for runs that do not go extinct $t_{\rm end}$ is the last recorded week. The
+  window includes $\tpk$.
+\item A3: if $N$ never doubles, $t_1$ is the first week with births; weeks without reproductive females count as
+  below half; A3 is NA if the growth window is undefined. The plan states none of these cases.
+\item O4: the evaluator sets FAIL from the cap flag of the run; a run above the cap without the flag is scored on
+  its series, which gives $\rho>1$ and FAIL. A2 of a truncated run is FAIL, which is not CLEAR.
+\item O9 is NA if $N$ never falls to $0.05\Npk$ with mice alive, and FAIL if $t_{99}$ is undefined.
+\end{enumerate}
+In the 7180 production runs no evaluation returned ERR. NA occurred once in an essential criterion (O6, one run of
+the short-life arm, which therefore fails) and, in the desirable patterns, in 31 evaluations of the
+$\alpha=0.5$, founder and Morris ensembles (O8 not extinct, O9 never at $0.05\Npk$).

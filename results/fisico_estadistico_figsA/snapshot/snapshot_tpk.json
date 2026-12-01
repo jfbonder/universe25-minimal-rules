@@ -1,0 +1,18 @@
+{
+ "rep": 2,
+ "base_seed": 13800,
+ "seed": "SeedSequence([13800, rep])",
+ "t_pk": 42,
+ "rho": 0.13395833333333335,
+ "f0": 0.863,
+ "N": 1924,
+ "criterion": "corrida 'pass' m\u00e1s cercana a las medianas de base_n200 (rho, f0, t_pk)",
+ "medians_base": {
+  "t_pk": 42.0,
+  "N_pk": 1932.0,
+  "t_B99": 53.0,
+  "t_end": 170.0,
+  "rho": 0.13416666666666666,
+  "f0": 0.849
+ }
+}

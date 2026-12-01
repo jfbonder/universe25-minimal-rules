@@ -1,0 +1,73 @@
+{
+ "group": "results_v3/prod_A/confirm",
+ "ensembles": [
+  {
+   "name": "ref",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  },
+  {
+   "name": "rm_damage",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "gamma": 0.0
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  },
+  {
+   "name": "rm_stateconc",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "conc_s_exp": 0.0
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  },
+  {
+   "name": "rm_longlife",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "a_max": 60.0,
+    "repro_age_max": 50
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  },
+  {
+   "name": "rm_alpha",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "alpha": 0.0
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  },
+  {
+   "name": "null_randmove",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "alpha": 0.0,
+    "jump_prob": 1.0,
+    "jump_mode": "uniform"
+   },
+   "n": 200,
+   "base_seed": 25100,
+   "T": 2000
+  }
+ ]
+}

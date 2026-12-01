@@ -1,0 +1,103 @@
+% Supplementary Material of the manuscript (main.tex): mathematical results. S1: proofs (appendix_proofs.tex);
+% S2: time scale of extinction (appendix_extinction_time.tex), ending with the arena-size check (appendix_size.tex).
+% Model description and data are in data.tex.
+% Build with ./build.sh.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\input{preamble}
+\usepackage{amsthm}
+
+\journal{Ecological Modelling}
+
+% Sections are S1, S2, ...; results of S1 (proofs) are numbered S1.1, ..., those of S2 are numbered S2.1, ...
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{\thesection.\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\providecommand{\appletter}{S1}
+
+\begin{document}
+
+\begin{frontmatter}
+\title{Supplementary Material for ``A minimal set of local rules for the rise and collapse of Calhoun's
+Universe~25'': mathematical results}
+\author{Juli\'an Fern\'andez Bonder}
+\ead{jfbonder@dm.uba.ar}
+\affiliation{organization={Departamento de Matemática, FCEN, Universidad de Buenos Aires, and Instituto de
+Cálculo, UBA--CONICET},
+  city={Buenos Aires},
+  country={Argentina}}
+
+\begin{abstract}
+This Supplementary Material contains the mathematical results for the agent-based model of the main text.
+Section~S1 proves that, with crowding damage, the expected population is bounded in proportion to the area of the
+arena and that extinction is almost sure for every recovery rate; it also states what remains unproved. Section~S2
+shows that the extinction time cannot be bounded by a fixed horizon, gives a bound that holds with high
+probability once breeding has ended, and checks it against simulations, including a sweep of the arena size in
+which the extinction time grows only logarithmically with the area.
+\end{abstract}
+\end{frontmatter}
+
+\section*{Introduction}
+
+The main text \citep{FernandezBonderA} studies a minimal set of individual-level rules for the course of an
+established colony in Calhoun's Universe~25 \citep{Calhoun1973}: growth, a halt far below the space available,
+the end of breeding and extinction. The four rules amount to three mechanisms: crowding suppresses fertility,
+mice live long, and mice aggregate. This Supplementary Material collects the mathematical results for that model. We first
+recall the model in words; Section~\ref{sec:app-chain} gives it as a Markov chain with every step made precise.
+The full description of the model (ODD protocol), the criteria of the patterns and the results of every
+simulation ensemble are in a separate document, the Supplementary Data.
+
+\paragraph{The model} Mice live on an $L\times L$ lattice of cells with hard edges ($L=30$), and one time step is
+one week. Each mouse has a sex, an age $a$ in weeks, a cell, a reproductive state $s\in[0,1]$ and affinities
+$F_{ij}\ge0$ towards the other mice. The four rules are:
+\begin{enumerate}
+\item \emph{Crowding damage.} $s\leftarrow\min\{1,\max\{0,s+r-\gamma(m-m_c)_+\}\}$, where $m$ is the number of
+weaned mice in the mouse's cell: crowding beyond $m_c$ mice per cell lowers the state at rate $\gamma$ per extra
+mouse, and the state recovers slowly at rate $r$ otherwise.
+\item \emph{State-proportional conception.} A female of reproductive age that is not pregnant mates with a random
+male of reproductive age in her cell and conceives with probability $p_0\,s_fs_m$. Pups take their mother's state.
+\item \emph{Long life.} The weekly probability of death from ageing is $1/\{1+\exp[-k(a-a_{\max})]\}$; mice breed
+from 6 to 80 weeks of age and die mostly well after that.
+\item \emph{Attraction.} A weaned mouse moves to one of the cells of its Moore neighbourhood with weight
+$1+\alpha\sum_jF_{ij}$, the sum over the mice $j$ in that cell. Affinities between mice at most one cell apart are
+reinforced, $F_{ij}\leftarrow(1-\eta)F_{ij}+\eta$, and all others decay, $F_{ij}\leftarrow(1-\delta)F_{ij}$.
+\end{enumerate}
+Gestation lasts $g_0=3$ weeks; pups stay in their birth cell for three weeks, do not move and do not count in $m$;
+each pup survives with probability $q$; and a background mortality $\mu_{\rm bg}$ acts at every age. No rule refers
+to the total population size. The results below hold for all parameter values unless stated otherwise; the
+reference values (Table~\ref{tab:sm-params}) are used only in the numerical checks.
+
+\begin{table}[!htb]
+\centering
+\caption{Parameters of the model and their reference values in the main text.}
+\label{tab:sm-params}
+\small
+\begin{tabular}{@{}llr@{}}
+\hline
+Parameter & Meaning & Value \\
+\hline
+$L$ & side of the lattice (cells) & 30 \\
+$m_c$ & crowding threshold (weaned mice per cell) & 16 \\
+$\gamma$ & damage rate per extra mouse & 0.15 \\
+$r$ & recovery rate & 0.001 \\
+$p_0$ & conception rate & 0.105 \\
+$\alpha$ & attraction & 12 \\
+$\eta,\ \delta$ & reinforcement and decay of affinities & 0.2, 0.01 \\
+$a_{\max},\ k$ & senescence age (weeks) and steepness & 120, 0.15 \\
+$g_0$ & gestation and nest period (weeks) & 3 \\
+$q$ & pup survival (applied at birth) & 0.8 \\
+$\mu_{\rm bg}$ & background mortality (per week) & 0.003 \\
+$N_0$ & initial population (half of each sex, $s=1$) & 400 \\
+\hline
+\end{tabular}
+\end{table}
+
+\input{appendix_proofs}
+\input{appendix_extinction_time}
+\input{appendix_size}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

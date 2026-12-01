@@ -1,0 +1,14 @@
+{
+  "title": "A minimal set of local rules for the rise and collapse of Calhoun's Universe 25: code and data",
+  "upload_type": "software",
+  "description": "Agent-based model, frozen pattern evaluator, production and exploratory simulation scripts, per-run summaries, analysis outputs and manuscript sources for the paper 'A minimal set of local rules for the rise and collapse of Calhoun's Universe 25'. The analysis plan was registered before production (OSF Registries, doi:10.17605/OSF.IO/WGE6F).",
+  "creators": [
+    {"name": "Fernández Bonder, Julián",
+     "affiliation": "Departamento de Matemática, FCEN, Universidad de Buenos Aires, and Instituto de Cálculo, UBA-CONICET"}
+  ],
+  "license": "MIT",
+  "keywords": ["agent-based model", "Universe 25", "Calhoun", "pattern-oriented modelling", "population collapse", "house mouse"],
+  "related_identifiers": [
+    {"identifier": "10.17605/OSF.IO/WGE6F", "relation": "isSupplementTo", "scheme": "doi"}
+  ]
+}

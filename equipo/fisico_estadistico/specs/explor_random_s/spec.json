@@ -1,0 +1,87 @@
+{
+ "group": "results_v3/explor_random_s",
+ "ensembles": [
+  {
+   "name": "N400_s1",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 200,
+    "n_females": 200
+   },
+   "n": 100,
+   "base_seed": 29000,
+   "T": 2000
+  },
+  {
+   "name": "N400_sU05",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 200,
+    "n_females": 200
+   },
+   "n": 100,
+   "base_seed": 29001,
+   "T": 2000,
+   "s_lo": 0.5
+  },
+  {
+   "name": "N400_sU0",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 200,
+    "n_females": 200
+   },
+   "n": 100,
+   "base_seed": 29002,
+   "T": 2000,
+   "s_lo": 0.0
+  },
+  {
+   "name": "N900_s1",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 450,
+    "n_females": 450
+   },
+   "n": 100,
+   "base_seed": 29003,
+   "T": 2000
+  },
+  {
+   "name": "N900_sU05",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 450,
+    "n_females": 450
+   },
+   "n": 100,
+   "base_seed": 29004,
+   "T": 2000,
+   "s_lo": 0.5
+  },
+  {
+   "name": "N900_sU0",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 450,
+    "n_females": 450
+   },
+   "n": 100,
+   "base_seed": 29005,
+   "T": 2000,
+   "s_lo": 0.0
+  }
+ ]
+}

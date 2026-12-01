@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "A minimal set of local rules for the rise and collapse of Calhoun's Universe 25: code and data"
+authors:
+  - family-names: "Fernández Bonder"
+    given-names: "Julián"
+    affiliation: "Departamento de Matemática, FCEN, Universidad de Buenos Aires, and Instituto de Cálculo, UBA-CONICET"
+license: MIT
+repository-code: "https://github.com/jfbonder/universe25-minimal-rules"
+version: "1.0.0"
+date-released: "2026-12-01"

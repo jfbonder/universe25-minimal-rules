@@ -1,0 +1,202 @@
+\section{Results}
+\label{sec:results}
+
+Intervals are 95\,\% Wilson intervals; times are medians over runs.
+
+\subsection{The qualitative course appears in every run}
+\label{sec:res-sufficiency}
+
+The calibrated model grows, stops, ceases breeding and dies out in every run (Fig.~\ref{fig:timecourse}). All
+200 runs went extinct ($\Pext=1.00$, [0.98, 1.00]). From the reference initial condition the colony peaks at
+13\,\% of the spatial capacity, with 85\,\% of the cells empty (Fig.~\ref{fig:scheme}b). The peak comes at week 43, 99\,\% of the births have occurred
+10 weeks after the peak (median over runs of $t_{99}-\tpk$), and the colony dies out at week 172, after a decline that lasts about three times as long as the growth. At the peak the mean reproductive state of the adults has already fallen to 0.02 (median over runs): births stop because almost every mouse is damaged. Seven of
+the eight essential patterns pass in at least 91.5\,\% of the runs, six of them in all runs; the long
+decline (desirable) passes in all runs, and the old, female-biased survivors in 46\,\%.
+
+The abrupt end of births passes in 152 of 200 runs (0.76, [0.70, 0.81]). Its lower bound is
+below 0.8, so the registered test of sufficiency is not met, on this pattern alone; 72\,\% of the runs pass every
+essential pattern. In the runs that fail it,
+births end near the peak in the colony as a whole, but three or four late litters, about 1\,\% of all births, keep
+the 99\,\% birth time far from it. They come from small isolated groups that never exceed $m_c$.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_timecourse.pdf}
+  \caption{Time course of the calibrated model against Universe~25. Time and population are rescaled by each
+  run's own peak time $\tpk$ and size $\Npk$, so the runs coincide at $t/\tpk=1$ by construction. (a) Population; (b) births per week (5-week moving average,
+  relative to its maximum in the run); (c) mean state $\bar s$ of adults, shown while at least half of the runs are
+  alive. Line: median over 200 runs; bands: central 50 and 90\,\% of the runs; grey: six single runs.
+  Squares: censuses of Universe~25 rescaled by its peak (2\,200 mice on day 560); triangles in (b): last surviving
+  young (day 600, $t/\tpk=1.07$) and last conception (day 920, $t/\tpk=1.64$) \citep{Calhoun1973}. The model starts from 400 mice and Universe~25
+  from four pairs, so the early growth is not comparable (Section~\ref{sec:res-density}).}
+  \label{fig:timecourse}
+\end{figure}
+
+\subsection{The size of the initial colony sets the level of the peak}
+\label{sec:res-density}
+
+The peak at 13\,\% of the capacity is the outcome of the reference initial condition, not a property of the
+rules. In an exploratory sweep of the initial number of mice $N_0$ (Table~\ref{tab:density}), every run went
+extinct and the colony stopped far below capacity, but each initial mouse yields only about three to six mice at the
+peak, and larger colonies peak earlier. Eight mice in random cells rarely meet; eight founders in one cell form a
+single group that exceeds $m_c$ and is damaged, and the colony peaks at about 52 mice (Supplementary Data,
+Table~D6). Started from 620 mice, the size of
+Universe~25 when its exponential growth ended, the model peaks at 2\,470 mice 36 weeks later, and births end 53
+weeks after the start; Universe~25 peaked at about 2\,200 mice 35 weeks after day 315, and its last surviving young
+were born about 41 weeks after it (day 600). The parameters were not tuned for this, but the agreement depends on
+how the 620 mice are arranged. With the structure Calhoun describes, about 150 adults and 470 juveniles in 14
+social groups (exploratory, 100 runs; Supplementary Data, Section~D4), the peak is lower and earlier, 1\,340 mice
+at week 19, and births end at week 41; with 7 or 28 groups the peak is 1\,020 or 1\,710 mice. The model is
+therefore consistent with Universe~25 in order of magnitude, not in detail. Pattern rates
+are in Supplementary Data, Section~D4.
+
+\begin{table}[!tb]
+\centering
+\caption{Initial number of mice $N_0$ (exploratory; random cells, $L=30$, 100 runs each). Medians; $\Npk$:
+maximum of $N$. U25: Universe~25 from day 315 \citep{Calhoun1973}, with Calhoun's projected
+extinction (day 1780); 0.57 is over the 3\,840 nest-box places, not $\Kg$.}
+\label{tab:density}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$N_0$ & 8 & 24 & 90 & 180 & 400 & 620 & 900 & 1\,800 & U25: 620 \\
+\midrule
+$\Npk$ & 8 & 78 & 551 & 1\,074 & 1\,894 & 2\,470 & 3\,102 & 5\,014 & $\approx2\,200$ \\
+$\Npk/\Kg$ & 0.001 & 0.005 & 0.038 & 0.075 & 0.132 & 0.171 & 0.215 & 0.348 & (0.57) \\
+Week of $\Npk$ & 0 & 58.5 & 62 & 55 & 42.5 & 36 & 30 & 21 & $\approx35$ \\
+$\Text$ (weeks) & 99 & 173.5 & 194.5 & 184.5 & 172 & 165 & 157 & 150 & $\approx209$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Each rule is necessary}
+\label{sec:res-necessity}
+
+Removing any one of the four rules makes at least one essential pattern fail (Fig.~\ref{fig:ablation}). Part of
+this is proved in Supplementary Material S1: with crowding damage the expected population is bounded in
+proportion to the area, whatever the attraction, and extinction is almost sure for every recovery rate; removing
+state-dependent conception is equivalent to removing the damage.
+That the colony survives and grows without damage is proved only when mates are found anywhere in the arena; on
+the lattice, and for the necessity of long life and of attraction, the evidence is numerical.
+
+Almost-sure extinction says nothing about when it happens. A bound with high probability does: with probability
+at least $1-\varepsilon$, every mouse is dead at most $a_{\max}+g_0+O(\sqrt{\ln N})$ weeks after a certificate,
+computed from the state of the colony, drops below $\varepsilon/2$ (Supplementary Material S2). In 200
+runs of the reference model with $\varepsilon=0.05$, the certified time has a median of 177 weeks against 171
+observed, and is exceeded in 5 runs, within the expected 10.
+
+Without crowding damage, or with conception independent of the state (so that damage
+has no demographic effect), the colony grows without limit: in both arms all 200 runs reached the population cap of
+40\,000 mice ($2.78\,\Kg$) and none went extinct.
+With a short life the colony goes extinct sooner (week 120), but births no longer end abruptly
+(0.41) and the decline is less often free of renewed breeding (0.77): damaged adults die soon after the
+peak, crowding eases, and the undamaged mice breed again. Without attraction the colony collapses in a
+different way (Section~\ref{sec:res-three}).
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_necessity.pdf}
+  \caption{Necessity of each rule and null models. Each cell gives the pass rate of a pattern in one arm and, below
+  it, its 95\,\% Wilson interval; the shade is proportional to the rate. For anti-patterns, the rate is that of
+  runs in which the anti-pattern is absent. Outlined cells with the rate in bold: the arm loses the pattern (upper
+  bound below 0.8 and Newcombe interval of the difference with the full model excluding zero). 200 runs per
+  arm, with common seeds. Every arm ran with a cap of 40\,000 mice ($2.78\,\Kg$); a capped run fails every
+  pattern that depends on the course after the peak.}
+  \label{fig:ablation}
+\end{figure}
+
+Three anti-patterns pass in every null model; the absence of a collapse by social deaths holds by construction,
+since the model has no social mortality. The abrupt end of births, the decline without rebound, extinction and
+the absence of renewed breeding pass in every run of the two models without aggregation
+(Section~\ref{sec:res-three}). Only the peak far below capacity separates the full model from them.
+
+Slow recovery is necessary for the abrupt end of births, not for extinction. Above
+$r/\gamma\approx0.02$--0.07 damaged mice recover after the peak and breeding resumes. At $r/\gamma=0.13$, 0.33
+and 1 the abrupt end of births passes in 5, 0 and 0 of 100 runs, the decline is free of rebound in 94, 68 and
+6\,\%, and extinction takes 342, 493 and 904 weeks (172 at the reference).
+
+\subsection{Three rules: collapse at capacity}
+\label{sec:res-three}
+
+Without attraction ($\alpha=0$) all 200 runs went extinct, and births ended abruptly, without rebound and
+without renewed breeding, in all of them, but only after the colony had filled the arena. Without groups, mice
+spread uniformly; crowding damage starts only when
+the mean density reaches $m_c$, the peak overshoots the spatial capacity (1.49\,$\Kg$) and no cell is left
+empty. With random movement the colony collapses in the same way in all runs, with a peak of 1.65\,$\Kg$. Attraction is
+what makes the collapse happen with space left free, the feature that set Universe~25 apart.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_alpha_sweep.pdf}
+  \caption{Aggregation threshold. (a) Pass rates with 95\,\% Wilson intervals of extinction, the peak below
+  capacity, the abrupt end of births, the decline without rebound and all essential patterns together, against
+  the attraction $\alpha$ (non-linear axis); (b) peak population relative to the spatial capacity and fraction of
+  empty cells at the peak (medians); (c) ratio of the spatial mixing time to the deterioration time, labelled
+  with the effective diffusion coefficient. Vertical line: calibrated $\alpha=12$. 100 runs per value.}
+  \label{fig:alpha}
+\end{figure}
+
+\subsection{The aggregation threshold}
+\label{sec:res-alpha}
+
+The transition between the two kinds of collapse is sharp (Fig.~\ref{fig:alpha}). Below $\alpha\approx0.25$
+to 0.5 the colony reaches the capacity; above it, the colony crowds locally while most of the arena stays
+empty, with $\Pext\approx1$. From
+$\alpha\approx6$ on the course changes little: between $\alpha=6$ and 24 the peak density falls from 0.144 to
+0.129\,$\Kg$, the fraction of empty cells rises from 0.81 to 0.87, the peak moves from week 47 to 40 and
+extinction from week 183 to 168. The abrupt end of births has a minimum of 0.57--0.63 at
+$\alpha=2$--4. Attraction hardly slows the mice down (effective diffusion 0.33 to 0.23 cells$^2$ per week between
+$\alpha=0$ and 12). Mixing is always far slower than deterioration (ratio of
+time scales 50--160), so the mechanism is the aggregation, not a lack of mixing.
+
+\subsection{Robustness}
+\label{sec:res-robustness}
+
+In five ensembles of the reference model with different seeds, the rate of the abrupt end of births ranges from
+0.75 to 0.81; differences of that size are seed noise. With seven movement steps per week it is 0.86 (lower bound
+0.81), so the joint criterion is met, but the difference is within that noise. The pattern depends more on the poorly constrained
+background mortality: it passes in 0.92 of the runs at $\mu_{\rm bg}=0$
+and in 0.56 at 0.008, and the joint criterion is met at $\mu_{\rm bg}=0$ and 0.001 (Fig.~\ref{fig:robustness}). In every other arm the joint criterion fails on the abrupt end
+of births alone, except that renewed breeding also appears for $r/\gamma\ge0.13$ and at $L=15$. In every arm at least 98\,\% of the runs went extinct, and no run reached the cap (rates for every arm in
+Supplementary Data, Section~D3). In the Morris screening, the joint pass rate responds mostly to $\alpha$, then to
+$\mu_{\rm bg}$ and $r$, while $\Pext$ is insensitive to every factor. With random initial states ($s$ uniform in $[0.5,1]$ or $[0,1]$, $N_0=400$ and 900;
+exploratory) the colony still stopped far below capacity and every run went extinct, but the peak was lower, and
+at $N_0=400$ the abrupt end of births weakened (0.78, 0.59, 0.27) and renewed breeding appeared
+(0.98, 0.70, 0.43): the abrupt end needs a colony that starts healthy, as Universe~25 did. In an exploratory sweep of the arena side ($L=10$--120, 200 runs each; Supplementary Material S2)
+the peak stays at 0.13--0.14 of the capacity, every run goes extinct, and the extinction time grows slowly with the
+area; the fit $\Text\approx97.5+10.9\ln L^2$ weeks is descriptive, and the data do not distinguish it from growth
+in $\sqrt{\ln L^2}$.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_robustness.pdf}
+  \caption{Robustness. Fraction of runs that pass all essential patterns (circles) and that go extinct (squares),
+  with 95\,\% Wilson intervals, when one condition is varied; vertical line: reference value. (a) Movement steps
+  per week (200 runs per value). (b) Recovery rate $r/\gamma$, logarithmic axis (100 runs per value); with $r=0$, 0.72.
+  (c) Weight of the mother's state in the state of a pup (0: pups are born with $s=1$; 200 runs per value, from
+  an exploratory ensemble run before the analysis plan was registered and disclosed in it). (d) Background
+  mortality (200 runs per value). (e) Gestation, and synchronous initial ages (all mice four weeks old; 200 runs).
+  (f) Arena size $L$ at fixed initial density (60 runs).}
+  \label{fig:robustness}
+\end{figure}
+
+\subsection{The held-out pattern}
+\label{sec:res-heldout}
+
+The slow start of the decline, held out of calibration and computed once after the tests of sufficiency and
+necessity, passes in all 200 runs (1.00, [0.98, 1.00]). The median of $N(1.31\,\tpk)/\Npk$ is 0.957, against
+0.93 in Universe~25 (Fig.~\ref{fig:heldout}). The prediction holds but is weak: the pattern also passes in every
+run without attraction and with random movement, and in 83\,\% of the runs with a short life, so it does not
+discriminate between rule sets. With Holm's correction for the three hypotheses
+(family level 0.025), necessity and the held-out pattern remain supported and sufficiency does not.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_heldout.pdf}
+  \caption{Held-out pattern. (a) Distribution of $N(1.31\,\tpk)/\Npk$ over the 200 runs of the full model;
+  dotted line: threshold 0.8; orange: Universe~25 (0.93). (b) Median (circle), central 50\,\% (bar) and 90\,\%
+  (line) of runs in the full model and in three null models, with the number of passing runs. The pattern is
+  undefined in the arms that reached the population cap.}
+  \label{fig:heldout}
+\end{figure}

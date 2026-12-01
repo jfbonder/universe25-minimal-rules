@@ -1,0 +1,101 @@
+\section{The model}
+\label{sec:model}
+
+The model is described here in brief; the full ODD (Overview, Design concepts, Details) protocol \citep{Grimm2006,Grimm2020} is in the Supplementary Data (Section~D1). The arena is a $30\times30$ lattice with hard edges, and one time step is one week. Each
+mouse has a sex, an age $a$ (weeks), a cell, a reproductive state $s\in[0,1]$ and affinities $F_{ij}\ge0$ towards
+the other mice. Each week the mice move, the occupancy of each cell is counted, affinities and states are updated,
+females conceive, litters due that week are born, and mice age and die, in this order (Fig.~\ref{fig:scheme}).
+The model describes an established colony; it has no mechanism by which a few founders form groups that split
+and spread.
+
+\subsection{Four rules}
+
+Rules~1 and~2 form one mechanism: crowding suppresses fertility. Damage has no demographic effect without rule~2,
+and removing rule~2 is equivalent in law to removing the damage (Supplementary Material, Proposition~S1.8). The
+four rules are thus three mechanisms: suppression of fertility by local crowding, long life and aggregation.
+
+\begin{figure}[!tb]
+  \centering
+  \includegraphics[width=\textwidth]{fig_scheme.pdf}
+  \caption{The model. (a) The four rules. 1: weekly change of the state $s$ against the number $m$ of weaned mice
+  in the cell (slow recovery at rate $r$ up to $m_c$, damage at rate $\gamma$ per extra mouse). 2: conception
+  probability $p_0\,s_f\,s_m$. 3: weekly probability of death from ageing, with the breeding ages shaded. 4: a mouse
+  moves to one of the nine cells of its Moore neighbourhood with weight $1+\alpha\sum_jF_{ij}$. (b) The $30\times30$ lattice at the peak of one run of the calibrated model (week 42,
+  $N=1\,924$, $\Npk/\Kg=0.13$): circle area proportional to the number of mice in the cell, shade to
+  their mean state; blank cells are empty (86\,\%). 82\,\% of the mice are in the 5\,\% of
+  cells that hold more than $m_c$ mice, and almost all of them are already damaged. The run is the passing run
+  closest to the ensemble medians among 12 runs with seeds used nowhere else.}
+  \label{fig:scheme}
+\end{figure}
+
+\paragraph{1.\ Crowding damage} Let $m$ be the number of weaned mice in a mouse's cell. Its state changes as
+\begin{equation}
+  s \;\leftarrow\; \min\bigl\{1,\;\max\{0,\; s + r - \gamma\,(m-m_c)_+\}\bigr\},
+  \label{eq:damage}
+\end{equation}
+so that crowding beyond $m_c$ mice per cell lowers $s$ at rate $\gamma$ per extra mouse, and $s$ recovers slowly
+at rate $r$ otherwise. We call $\Kg = m_c L^2$ the spatial capacity of the arena ($L=30$): the largest population
+that fits without damage.
+
+\paragraph{2.\ State-proportional conception} A female of reproductive age that is not pregnant mates with a
+randomly chosen male of reproductive age in her cell and conceives with probability $p_0\,s_f\,s_m$, where $s_f$
+and $s_m$ are the states of the two partners. Pups take their mother's state at birth. The state acts on
+conception only: pup survival does not depend on it.
+
+\paragraph{3.\ Long life} The weekly probability of death from ageing is $1/\{1+\exp[-k(a-a_{\max})]\}$, with
+$a_{\max}=120$ weeks and $k=0.15$, and mice breed from 6 to 80 weeks of age. Senescence therefore removes mice
+long after they have stopped breeding.
+
+\paragraph{4.\ Attraction} Each week a mouse moves to one of the nine cells of its Moore neighbourhood, staying
+put included, with weight $1+\alpha\sum_{j}F_{ij}$, the sum running over the mice $j$ in that cell. Affinities
+between mice at most one cell apart are reinforced, $F_{ij}\leftarrow(1-\eta)F_{ij}+\eta$, and all others decay,
+$F_{ij}\leftarrow(1-\delta)F_{ij}$, with $\eta=0.2$ and $\delta=0.01$. With $\alpha>0$ mice stay with the
+companions they have met, and the colony forms cohesive groups.
+
+\paragraph{Assumptions} Two assumptions are not counted as rules. First, recovery is much slower than damage,
+$r\ll\gamma$ ($r/\gamma\approx0.007$): recovery from $s=0$ takes about 1\,000 weeks, so damage is practically
+irreversible within a mouse's life. The abrupt end of births depends on it, extinction does not
+(Section~\ref{sec:res-necessity}). Its direct support is Calhoun's: mice taken from the colony late
+in its decline and placed at very low density, even with partners raised uncrowded, almost never bred
+\citep[p.~85]{Calhoun1973}. Second, pups take their mother's state. This is not needed: with pups born at $s=1$
+(exploratory, 200 runs per arm) the abrupt end of births passes in 0.76 of the runs against 0.78, and the other
+patterns, the peak and the extinction time are unchanged; pups born in crowded groups are damaged before they
+mature.
+
+\subsection{Demography}
+\label{sec:demography}
+
+The demography is not a rule; its values are taken from the literature on \emph{Mus musculus}
+(Table~\ref{tab:demography}). Gestation lasts three weeks, during which a female cannot
+conceive again. Pups stay in their birth cell for three weeks, do not move and do not count in $m$. A background
+mortality $\mu_{\rm bg}$ acts at every age, independently of $s$. In the reference initial condition, an
+established colony of the order of the 620 weaned mice of Universe~25 on day 315 \citep[p.~83]{Calhoun1973}, 200
+males and 200 females of ages uniform between 4 and 52 weeks start with $s=1$ in random cells. The conception rate $p_0=0.105$ is
+not calibrated: it is fixed so that, with crowding damage switched off, the colony doubles in
+53~days [52.8, 53.4], of the order of the 55~days of Universe~25 in its growth phase
+\citep[p.~83]{Calhoun1973}; this is a comparison of orders of magnitude, not a pattern.
+
+\begin{table}[!tb]
+\centering
+\caption{Demographic parameters and their sources. Laboratory values are for inbred strains; Universe~25 values
+are from \citet{Calhoun1973}.}
+\label{tab:demography}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.6cm}Y@{}}
+\toprule
+Quantity & Model & Source \\
+\midrule
+Gestation & 3 weeks & 18--21 days in laboratory strains \citep[p.~2]{JAX2009} \\
+Nest period & 3 weeks & weaning at 21 days; about 27 days in Universe~25 (p.~82) \\
+Litter size at birth & 3--10, mean 6.55 & 4.0--7.7 weaned per litter in common strains \citep[Table~1]{JAX2009} \\
+Pup survival (applied at birth) & 0.80 & pre-weaning mortality 14 and 39\,\% in two facilities \citep{Morello2020} \\
+Reproductive ages & 6--80 weeks & maturity at 5--8 weeks \citep[p.~2]{JAX2009}; end of breeding at 560 days (p.~82) \\
+Senescence & $a_{\max}=120$ weeks & median life span of C57BL/6J 124--129 weeks \citep{Yuan2009}; ``large numbers lived to
+800 days'' (p.~82) \\
+Background mortality & 0.003 per week & below $\ln2/124\approx0.0056$ per week, the constant hazard with that median \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Calibrated parameters} Only the four parameters of the rules were calibrated
+(Section~\ref{sec:calibration}): $\alpha=12$, $\gamma=0.15$, $m_c=16$ and $r=0.001$.

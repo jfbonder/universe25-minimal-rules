@@ -1,0 +1,44 @@
+{
+ "group": "results_v3/prod_A/size",
+ "ensembles": [
+  {
+   "name": "L15",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 10000,
+    "grid_size": 15,
+    "n_males": 50,
+    "n_females": 50
+   },
+   "n": 60,
+   "base_seed": 25500,
+   "T": 2000
+  },
+  {
+   "name": "L30",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 200,
+    "n_females": 200
+   },
+   "n": 60,
+   "base_seed": 25500,
+   "T": 2000
+  },
+  {
+   "name": "L60",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 160000,
+    "grid_size": 60,
+    "n_males": 800,
+    "n_females": 800
+   },
+   "n": 60,
+   "base_seed": 25500,
+   "T": 2000
+  }
+ ]
+}

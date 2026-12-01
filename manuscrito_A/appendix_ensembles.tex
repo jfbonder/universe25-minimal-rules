@@ -1,0 +1,231 @@
+% Supplementary Data section: ensemble results. Rates are recomputed from the per-run evaluations of the frozen
+% evaluator (results/fisico_estadistico_figsA/eval/results_v3__prod_A__*.csv) and agree with
+% results_v3/prod_A/analysis/confirm_H1_H2.json, results/fisico_estadistico_figsA/figs_A_numbers.json and
+% robustness_morris_A.json. O8b: results_v3/prod_A/analysis/reserved_O8b.json. Morris:
+% robustness_morris_A.json (design equipo/fisico_estadistico/specs/prod_A/morris_design.json).
+\section{Ensemble results}
+\label{sec:sm-ensembles}
+
+This section lists the results of every production ensemble. The production comprised 7180 runs: 1200
+confirmatory runs, 4180 runs in the exploratory one-at-a-time ensembles and 1800 in the Morris design. All runs
+start from the calibrated model (Table~\ref{tab:sm-params}) with $T=2000$ weeks and the cap at 40\,000 mice
+(scaled with $L^2$); each ensemble changes only the parameters named. The seed of replicate $i$ of an ensemble is
+\texttt{numpy.random.default\_rng(SeedSequence([base\_seed, i]))}, $i=0,\dots,n-1$, so the arms of one stage share
+seeds (common random numbers). All base seeds are disjoint from the calibration seeds (12001--12300). All 7180
+runs completed; none ended in a software error.
+
+Tables~\ref{tab:sm-rates} and~\ref{tab:sm-rates-sweeps} give the pass rates and Table~\ref{tab:sm-medians} the medians of the main
+characteristic quantities. A1 (plateau at capacity) and A4 (collapse by social deaths) were CLEAR in every run of
+every ensemble and are omitted. The rate of O7 equals $\Pext$.
+
+\begin{table}[!p]
+\centering
+\caption{Pass rates of the production ensembles. O4--O7: essential patterns (fraction PASS); A2, A3: fraction
+of runs in which the anti-pattern is CLEAR. Intervals: 95\,\% Wilson intervals. Pass: fraction of runs that pass
+all essential criteria. Joint: every essential criterion with Wilson lower bound $\ge0.8$ and $\Pext\ge0.9$.
+O8, O9: desirable patterns; O8b: held-out pattern, computed once after all runs. $^\dagger$All 200 runs reached
+the cap and were stopped (scored as in Section~\ref{sec:sm-criteria}; O8b is NA in all of them). The first row
+of each stage with the calibrated parameters is its reference; the demography reference repeats the full model
+with other seeds.}
+\label{tab:sm-rates}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrrcrrrcrrcrrr@{}}
+\toprule
+ & \multicolumn{8}{c}{Essential} & & & \multicolumn{3}{c}{Desirable, held out} \\
+\cmidrule(lr){2-9}\cmidrule(l){12-14}
+Arm & O4 & O5 & O5 interval & O6 & O7 & A2 & A2 interval & A3 & Pass & Joint & O8 & O9 & O8b \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Confirmatory: base seed 25100, $n=200$}}\\
+Full model & 1.00 & 0.76 & 0.70--0.81 & 1.00 & 1.00 & 0.92 & 0.87--0.95 & 1.00 & 0.72 & no & 1.00 & 0.46 & 1.00 \\
+No damage$^\dagger$ & 0.00 & 0.00 & 0.00--0.02 & 0.00 & 0.00 & 0.00 & 0.00--0.02 & 1.00 & 0.00 & no & 0.00 & 0.00 & 0.00 \\
+Concep.\ indep.\ of $s^\dagger$ & 0.00 & 0.00 & 0.00--0.02 & 0.00 & 0.00 & 0.00 & 0.00--0.02 & 1.00 & 0.00 & no & 0.00 & 0.00 & 0.00 \\
+Short life & 1.00 & 0.41 & 0.34--0.47 & 0.85 & 1.00 & 0.77 & 0.70--0.82 & 0.97 & 0.39 & no & 1.00 & 0.47 & 0.83 \\
+No attraction & 0.00 & 1.00 & 0.98--1.00 & 1.00 & 1.00 & 1.00 & 0.98--1.00 & 1.00 & 0.00 & no & 1.00 & 0.46 & 1.00 \\
+Random move & 0.00 & 1.00 & 0.98--1.00 & 1.00 & 1.00 & 1.00 & 0.98--1.00 & 1.00 & 0.00 & no & 1.00 & 0.45 & 1.00 \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Demography: base seed 25200, $n=200$}}\\
+Reference & 1.00 & 0.81 & 0.74--0.85 & 1.00 & 1.00 & 0.95 & 0.90--0.97 & 1.00 & 0.78 & no & 1.00 & 0.46 & 1.00 \\
+$\mu_{\rm bg}=0$ & 1.00 & 0.92 & 0.87--0.95 & 1.00 & 1.00 & 0.96 & 0.92--0.98 & 1.00 & 0.89 & yes & 1.00 & 0.48 & 1.00 \\
+$\mu_{\rm bg}=0.001$ & 1.00 & 0.88 & 0.83--0.92 & 1.00 & 1.00 & 0.97 & 0.94--0.99 & 1.00 & 0.86 & yes & 1.00 & 0.45 & 1.00 \\
+$\mu_{\rm bg}=0.008$ & 1.00 & 0.56 & 0.49--0.63 & 1.00 & 1.00 & 0.94 & 0.89--0.96 & 1.00 & 0.55 & no & 1.00 & 0.42 & 1.00 \\
+Gestation 2 wk & 1.00 & 0.83 & 0.77--0.88 & 1.00 & 1.00 & 0.98 & 0.94--0.99 & 1.00 & 0.82 & no & 1.00 & 0.47 & 1.00 \\
+Gestation 4 wk & 1.00 & 0.73 & 0.66--0.79 & 1.00 & 1.00 & 0.93 & 0.88--0.95 & 1.00 & 0.70 & no & 1.00 & 0.50 & 1.00 \\
+Sync.\ ages & 1.00 & 0.77 & 0.70--0.82 & 1.00 & 1.00 & 0.94 & 0.90--0.97 & 1.00 & 0.74 & no & 1.00 & 0.47 & 1.00 \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Mobility: base seed 25300, $n=200$}}\\
+1 step/week & 1.00 & 0.81 & 0.75--0.86 & 1.00 & 1.00 & 0.95 & 0.91--0.97 & 1.00 & 0.80 & no & 1.00 & 0.42 & 1.00 \\
+2 steps/week & 1.00 & 0.80 & 0.73--0.85 & 1.00 & 1.00 & 0.95 & 0.90--0.97 & 1.00 & 0.77 & no & 1.00 & 0.51 & 1.00 \\
+4 steps/week & 1.00 & 0.77 & 0.71--0.82 & 1.00 & 1.00 & 0.92 & 0.87--0.95 & 1.00 & 0.74 & no & 1.00 & 0.53 & 1.00 \\
+7 steps/week & 1.00 & 0.86 & 0.81--0.90 & 1.00 & 1.00 & 0.95 & 0.90--0.97 & 1.00 & 0.84 & yes & 1.00 & 0.50 & 1.00 \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Arena size at fixed density: base seed 25500, $n=60$}}\\
+$L=15$ & 1.00 & 0.85 & 0.74--0.92 & 1.00 & 1.00 & 0.75 & 0.63--0.84 & 1.00 & 0.70 & no & 1.00 & 0.52 & 1.00 \\
+$L=30$ & 1.00 & 0.77 & 0.65--0.86 & 1.00 & 1.00 & 0.97 & 0.89--0.99 & 1.00 & 0.75 & no & 1.00 & 0.50 & 1.00 \\
+$L=60$ & 1.00 & 0.85 & 0.74--0.92 & 1.00 & 1.00 & 1.00 & 0.94--1.00 & 1.00 & 0.85 & no & 1.00 & 0.23 & 1.00 \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Founders: base seed 25600, $n=100$}}\\
+8 founders & 1.00 & 1.00 & 0.96--1.00 & 1.00 & 1.00 & 0.80 & 0.71--0.87 & 0.98 & 0.79 & no & 0.99 & 0.35 & 0.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!p]
+\centering
+\caption{Pass rates of the attraction and recovery sweeps. Columns as in Table~\ref{tab:sm-rates}.}
+\label{tab:sm-rates-sweeps}
+\scriptsize
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}lrrcrrrcrrcrrr@{}}
+\toprule
+ & \multicolumn{8}{c}{Essential} & & & \multicolumn{3}{c}{Desirable, held out} \\
+\cmidrule(lr){2-9}\cmidrule(l){12-14}
+Arm & O4 & O5 & O5 interval & O6 & O7 & A2 & A2 interval & A3 & Pass & Joint & O8 & O9 & O8b \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Attraction sweep: base seed 25400, $n=100$}}\\
+$\alpha=0$ & 0.00 & 1.00 & 0.96--1.00 & 1.00 & 1.00 & 1.00 & 0.96--1.00 & 1.00 & 0.00 & no & 1.00 & 0.51 & 1.00 \\
+$\alpha=0.25$ & 0.00 & 0.95 & 0.89--0.98 & 0.97 & 1.00 & 0.97 & 0.92--0.99 & 1.00 & 0.00 & no & 1.00 & 0.08 & 1.00 \\
+$\alpha=0.5$ & 0.97 & 0.87 & 0.79--0.92 & 0.92 & 0.98 & 0.92 & 0.85--0.96 & 1.00 & 0.84 & no & 0.98 & 0.16 & 1.00 \\
+$\alpha=1$ & 1.00 & 0.69 & 0.59--0.77 & 0.95 & 1.00 & 0.90 & 0.83--0.94 & 1.00 & 0.69 & no & 1.00 & 0.25 & 0.99 \\
+$\alpha=2$ & 1.00 & 0.57 & 0.47--0.66 & 0.99 & 1.00 & 0.85 & 0.77--0.91 & 1.00 & 0.54 & no & 1.00 & 0.35 & 1.00 \\
+$\alpha=4$ & 1.00 & 0.63 & 0.53--0.72 & 1.00 & 1.00 & 0.85 & 0.77--0.91 & 1.00 & 0.60 & no & 1.00 & 0.42 & 1.00 \\
+$\alpha=6$ & 1.00 & 0.68 & 0.58--0.76 & 1.00 & 1.00 & 0.93 & 0.86--0.97 & 1.00 & 0.65 & no & 1.00 & 0.47 & 1.00 \\
+$\alpha=8$ & 1.00 & 0.76 & 0.67--0.83 & 1.00 & 1.00 & 0.96 & 0.90--0.98 & 1.00 & 0.74 & no & 1.00 & 0.37 & 1.00 \\
+$\alpha=12$ & 1.00 & 0.75 & 0.66--0.82 & 1.00 & 1.00 & 0.94 & 0.88--0.97 & 1.00 & 0.71 & no & 1.00 & 0.49 & 1.00 \\
+$\alpha=16$ & 1.00 & 0.83 & 0.74--0.89 & 1.00 & 1.00 & 0.96 & 0.90--0.98 & 1.00 & 0.81 & no & 1.00 & 0.46 & 1.00 \\
+$\alpha=24$ & 1.00 & 0.77 & 0.68--0.84 & 1.00 & 1.00 & 0.99 & 0.95--1.00 & 1.00 & 0.77 & no & 1.00 & 0.43 & 1.00 \\
+\midrule
+\multicolumn{14}{@{}l}{\emph{Recovery sweep: base seed 25400, $n=100$ ($r=0.001$ is the row $\alpha=12$)}}\\
+$r=0$ & 1.00 & 0.75 & 0.66--0.82 & 1.00 & 1.00 & 0.94 & 0.88--0.97 & 1.00 & 0.72 & no & 1.00 & 0.48 & 1.00 \\
+$r=0.003$ & 1.00 & 0.71 & 0.61--0.79 & 1.00 & 1.00 & 0.93 & 0.86--0.97 & 1.00 & 0.69 & no & 1.00 & 0.46 & 1.00 \\
+$r=0.01$ & 1.00 & 0.30 & 0.22--0.40 & 0.99 & 1.00 & 0.93 & 0.86--0.97 & 1.00 & 0.30 & no & 1.00 & 0.37 & 1.00 \\
+$r=0.02$ & 1.00 & 0.05 & 0.02--0.11 & 0.94 & 1.00 & 0.76 & 0.67--0.83 & 1.00 & 0.05 & no & 1.00 & 0.41 & 1.00 \\
+$r=0.05$ & 1.00 & 0.00 & 0.00--0.04 & 0.68 & 1.00 & 0.15 & 0.09--0.23 & 1.00 & 0.00 & no & 1.00 & 0.38 & 1.00 \\
+$r=0.15$ & 1.00 & 0.00 & 0.00--0.04 & 0.06 & 1.00 & 0.00 & 0.00--0.04 & 1.00 & 0.00 & no & 1.00 & 0.41 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\centering
+\caption{Medians of the peak density $\Npk/\Kg$, the peak week $\tpk$ and the extinction week $\Text$ (over
+extinct runs), number of runs stopped at the cap, and fraction extinct $\Pext$. Base seeds and $n$ as in
+Tables~\ref{tab:sm-rates} and~\ref{tab:sm-rates-sweeps}. $^\dagger$Values at the cap (40\,000 mice, $2.78\,\Kg$), where the runs were stopped.}
+\label{tab:sm-medians}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Arm & $\Npk/\Kg$ & $\tpk$ (wk) & $\Text$ (wk) & At cap & $\Pext$ \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Confirmatory}}\\
+Full model & 0.133 & 43 & 172 & 0 & 1.00 \\
+No damage$^\dagger$ & 2.92 & 55 & --- & 200 & 0.00 \\
+Concep.\ indep.\ of $s^\dagger$ & 2.92 & 55 & --- & 200 & 0.00 \\
+Short life & 0.077 & 40 & 119.5 & 0 & 1.00 \\
+No attraction & 1.49 & 76 & 197 & 0 & 1.00 \\
+Random move & 1.65 & 71 & 190 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Demography}}\\
+Reference & 0.134 & 42 & 169 & 0 & 1.00 \\
+$\mu_{\rm bg}=0$ & 0.146 & 48 & 169 & 0 & 1.00 \\
+$\mu_{\rm bg}=0.001$ & 0.141 & 46.5 & 171 & 0 & 1.00 \\
+$\mu_{\rm bg}=0.008$ & 0.116 & 37 & 174.5 & 0 & 1.00 \\
+Gestation 2 wk & 0.133 & 39.5 & 166 & 0 & 1.00 \\
+Gestation 4 wk & 0.133 & 45 & 175 & 0 & 1.00 \\
+Sync.\ ages & 0.132 & 46 & 172.5 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Mobility}}\\
+1 step/week & 0.134 & 42 & 170 & 0 & 1.00 \\
+2 steps/week & 0.113 & 39 & 166 & 0 & 1.00 \\
+4 steps/week & 0.092 & 35 & 160 & 0 & 1.00 \\
+7 steps/week & 0.080 & 34 & 153 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Attraction sweep}}\\
+$\alpha=0$ & 1.49 & 75 & 197 & 0 & 1.00 \\
+$\alpha=0.25$ & 1.07 & 78 & 224.5 & 0 & 1.00 \\
+$\alpha=0.5$ & 0.727 & 83.5 & 236 & 0 & 0.98 \\
+$\alpha=1$ & 0.389 & 78.5 & 242.5 & 0 & 1.00 \\
+$\alpha=2$ & 0.211 & 63 & 215.5 & 0 & 1.00 \\
+$\alpha=4$ & 0.155 & 52 & 193 & 0 & 1.00 \\
+$\alpha=6$ & 0.144 & 47 & 183 & 0 & 1.00 \\
+$\alpha=8$ & 0.138 & 44 & 176 & 0 & 1.00 \\
+$\alpha=12$ & 0.134 & 42 & 173 & 0 & 1.00 \\
+$\alpha=16$ & 0.131 & 42 & 170 & 0 & 1.00 \\
+$\alpha=24$ & 0.129 & 40 & 168.5 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Recovery sweep}}\\
+$r=0$ & 0.134 & 42 & 172.5 & 0 & 1.00 \\
+$r=0.003$ & 0.132 & 42 & 177 & 0 & 1.00 \\
+$r=0.01$ & 0.132 & 42 & 255 & 0 & 1.00 \\
+$r=0.02$ & 0.133 & 43 & 341.5 & 0 & 1.00 \\
+$r=0.05$ & 0.139 & 44 & 492.5 & 0 & 1.00 \\
+$r=0.15$ & 0.152 & 50 & 904 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Arena size at fixed density}}\\
+$L=15$ & 0.142 & 39 & 158 & 0 & 1.00 \\
+$L=30$ & 0.135 & 41 & 169 & 0 & 1.00 \\
+$L=60$ & 0.131 & 42 & 187 & 0 & 1.00 \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Founders}}\\
+8 founders & 0.004 & 29 & 140 & 0 & 1.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Summary} The joint criterion is met by three arms: background mortality $\mu_{\rm bg}=0$ and 0.001,
+and seven movement steps per week. Every other arm with $\alpha\ge0.5$ fails on the Wilson lower bound of O5
+alone, with these exceptions: A2 also fails for $\alpha=2$ and 4, for $r\ge0.02$ and at $L=15$; O6 also fails for
+$r\ge0.05$; and the colony started from eight founders fails on A2 alone (its peak is tiny, $\Npk\approx52$). For
+$\alpha\le0.25$ only O4 fails: the colony collapses at, not below, the capacity. $\Pext=1$ in every arm with
+crowding damage and state-proportional conception except $\alpha=0.5$ ($\Pext=0.98$), and none of these runs
+reached the cap. O9 (old, mostly female survivors) passes in 0.23--0.53 of the runs of the arms with
+$\alpha\ge6$; it is a desirable pattern and decides nothing. The O8b rate is at least 0.83 in every arm except the two that
+reached the cap, the null models included (Section~\ref{sec:sm-deviations}).
+
+\subsection*{Global sensitivity (Morris screening)}
+
+The Morris elementary-effects design varied eight parameters jointly: $\alpha$ log-uniform on $[0.5,24]$,
+$\gamma\in[0.05,0.40]$, $m_c\in\{10,\dots,20\}$, $r\in[0,0.01]$, $p_0\in[0.085,0.125]$,
+$\mu_{\rm bg}\in[0,0.008]$ per week, gestation $\in\{2,3,4\}$ weeks and $a_{\max}\in[100,140]$ weeks. It has 4
+levels, step $\Delta=2/3$ in unit coordinates, and 20 random trajectories of 9 points (180 points; design seed
+25799). Each point was run 10 times (base seed 25700, common random numbers across points). The outputs per
+point are the fraction of runs that pass, the O5 rate, $\Pext$ and the mean $\Npk/\Kg$. Elementary effects are
+computed in unit coordinates and summarised by $\mu^*$ (mean absolute effect) and $\sigma$ (standard deviation)
+over the 20 trajectories (Table~\ref{tab:sm-morris}).
+
+\begin{table}[!htb]
+\centering
+\caption{Morris screening: $\mu^*$ and $\sigma$ of the elementary effects (unit coordinates, $\Delta=2/3$; 20
+trajectories, 180 points, 10 runs per point). Factors sorted by $\mu^*$ of the pass fraction.}
+\label{tab:sm-morris}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Pass fraction} & \multicolumn{2}{c}{O5 rate} & \multicolumn{2}{c}{$\Npk/\Kg$} &
+   \multicolumn{2}{c}{$\Pext$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Factor & $\mu^*$ & $\sigma$ & $\mu^*$ & $\sigma$ & $\mu^*$ & $\sigma$ & $\mu^*$ & $\sigma$ \\
+\midrule
+$\alpha$ & 0.55 & 0.65 & 0.52 & 0.67 & 0.35 & 0.36 & 0.00 & 0.00 \\
+$\mu_{\rm bg}$ & 0.53 & 0.43 & 0.56 & 0.38 & 0.07 & 0.05 & 0.03 & 0.13 \\
+$r$ & 0.37 & 0.45 & 0.40 & 0.44 & 0.01 & 0.01 & 0.01 & 0.05 \\
+gestation & 0.31 & 0.40 & 0.31 & 0.40 & 0.01 & 0.01 & 0.01 & 0.05 \\
+$m_c$ & 0.27 & 0.36 & 0.26 & 0.36 & 0.03 & 0.03 & 0.01 & 0.07 \\
+$p_0$ & 0.25 & 0.34 & 0.25 & 0.30 & 0.06 & 0.05 & 0.01 & 0.07 \\
+$\gamma$ & 0.25 & 0.32 & 0.23 & 0.27 & 0.05 & 0.08 & 0.02 & 0.10 \\
+$a_{\max}$ & 0.16 & 0.21 & 0.24 & 0.25 & 0.01 & 0.01 & 0.04 & 0.12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+$\Pext$ is insensitive to every factor ($\mu^*\le0.04$): extinction occurs throughout the hypercube. The pass
+fraction, which depends almost only on O5, responds mostly to $\alpha$, $\mu_{\rm bg}$ and $r$. For $\alpha$,
+$\sigma>\mu^*$, so its effect is non-linear (threshold, and the minimum of O5 at $\alpha\approx2$--4). The effects of
+$\mu_{\rm bg}$ and $r$ are negative ($\mu=-0.49$ and $-0.22$ on the pass fraction): more background mortality or
+faster recovery lower O5. The peak density is controlled almost only by $\alpha$. The fraction of design points
+with pass fraction $\ge0.8$ (Calhoun-like) is $38/180=0.21$; the 10th, 50th and 90th percentiles of the pass
+fraction over points are 0.1, 0.5 and 0.9.
+
+\clearpage

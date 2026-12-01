@@ -1,0 +1,321 @@
+% ======================================================================================================
+% Supplementary section S1: ODD protocol (Grimm et al. 2006, 2020) of the minimal model.
+% Source of truth: the frozen code u25/ with preset A_core (u25/params.py, u25/model.py, u25/stats.py).
+% ======================================================================================================
+\section{ODD protocol}
+\label{sec:sm-odd}
+
+This section describes the model with the ODD protocol (Overview, Design concepts, Details)
+\citep{Grimm2006,Grimm2020}. It describes the model exactly as the code runs it with the reference configuration
+(preset \texttt{A\_core}). The code contains further mechanisms (refuges, long-range jumps, an age window of
+plasticity, and others); they are all switched off in the reference configuration and are not described here, except
+where they would otherwise be confused with the model.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Purpose and patterns}
+
+\paragraph{Purpose} The model asks how few individual-level rules suffice to reproduce the macroscopic course of
+Calhoun's Universe~25 \citep{Calhoun1973}: growth of the colony, a halt far below the space available, an abrupt end
+of breeding, and extinction. It is a minimal model, not a model of the behaviour of mice: it has four rules (crowding
+damage, state-proportional conception, long life, attraction), and everything else is a fixed demography taken from
+the literature on \emph{Mus musculus}. It is meant for understanding, not for prediction.
+
+\paragraph{Patterns} The model is judged on patterns of the population, its births and its deaths. The essential
+patterns are: a peak far below the spatial capacity with empty space left; an abrupt end of births near the peak;
+a decline without rebound; and extinction before $T$. Four anti-patterns rule out wrong ways to obtain them (a
+plateau at capacity, renewed breeding, a slowdown of breeding that comes too late, a collapse through social
+deaths). The desirable patterns are a long decline and old, mostly female survivors; one pattern, the slow start of
+the decline, is held out. The criteria and the roles are defined in the Experiments section of the main text.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Entities, state variables and scales}
+
+\paragraph{Entities} The model has one kind of agent, the mouse, and two kinds of passive objects: the cells of the
+lattice, which carry no state of their own, and the affinities, one for each pair of mice that have met. There is
+no food, no nest box, no resource and no individual identity beyond what is listed in
+Table~\ref{tab:sm-state}.
+
+\begin{table}[!htb]
+\centering
+\caption{State variables.}
+\label{tab:sm-state}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.3cm}Y@{}}
+\toprule
+Variable & Range & Meaning \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Mouse $i$}} \\
+sex & male, female & fixed at birth \\
+cell $x_i$ & $\{0,\dots,L-1\}^2$ & position on the lattice \\
+age $a_i$ & $\{0,1,2,\dots\}$ weeks & weeks since birth; 0 only within the week of birth \\
+state $s_i$ & $[0,1]$ & reproductive state; $s=1$ is intact, $s=0$ is sterile \\
+gestation $g_i$ & $\{0,1,\dots,g_0\}$ & weeks left in pregnancy (females); $0$ means not pregnant \\
+litter $\ell_i$ & $\{0\}\cup\{3,\dots,10\}$ & size of the litter carried, drawn at conception (females) \\
+\multicolumn{3}{@{}l}{\emph{Pair of mice $\{i,j\}$}} \\
+affinity $F_{ij}=F_{ji}$ & $[0,1]$ & memory of encounters; zero for a pair that has never met \\
+\multicolumn{3}{@{}l}{\emph{Global}} \\
+week $t$ & $\{0,1,\dots,T\}$ & time \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Two quantities are derived and not stored. The occupancy $m_i$ is the number of weaned mice in the cell of $i$ in
+the current week (defined in Section~\ref{sec:odd-sub-damage}). A mouse of age at most $n_0=3$ weeks at the moment
+of movement is a \emph{nestling}; the others are \emph{weaned}. A mouse is of reproductive age if
+$6\le a\le80$. The affinity of a pair is kept only while it is at least $10^{-6}$ and both mice are alive; a
+smaller value is set to zero. The cell of a nestling is the cell where it was born.
+
+\paragraph{Spatial and temporal scales} Space is a square lattice of $L\times L$ cells, $L=30$, with hard edges: there
+is no wrap-around and nothing leaves the arena. A cell has no size in length units and no limit on the number of
+mice it holds. The neighbourhood of a cell is its Moore neighbourhood: the cells at Chebyshev distance at most one,
+the cell itself included, and within the lattice (nine cells in the interior, six on an edge, four in a corner).
+One time step is one week. A run lasts at most $T=2000$ weeks and stops earlier if the colony is extinct. It also
+stops, and is flagged as having exploded, if the population exceeds a cap $N_{\rm cap}$ after a week
+(Section~\ref{sec:odd-sub-end}).
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Process overview and scheduling}
+
+Week $t+1$ takes the system from the end of week $t$ to the end of week $t+1$. The submodels run in the following
+fixed order. Each is applied to all mice at once, from the situation left by the previous one.
+\begin{enumerate}
+\item \textbf{Movement.} Every weaned mouse chooses a cell of its Moore neighbourhood, all at once, using the
+affinities of the end of week $t$ and the positions of the end of week $t$. Nestlings stay.
+\item \textbf{Affinities.} The week counter advances to $t+1$. Pairs of mice at Chebyshev distance at most one are
+reinforced; all other affinities decay.
+\item \textbf{Occupancy.} The number $m_i$ of weaned mice in the cell of each mouse is counted.
+\item \textbf{Crowding damage.} The state $s_i$ of every mouse is updated from $m_i$.
+\item \textbf{Births and conception.} Gestation counters decrease by one; litters whose counter reaches zero are
+due. Every non-pregnant female of reproductive age that shares a cell with a male of reproductive age mates with
+one of them and may conceive. The due litters are then born.
+\item \textbf{Ageing.} Every mouse, including the pups born in this week, becomes one week older.
+\item \textbf{Death.} Every mouse dies with a probability that depends on its age.
+\item \textbf{Observation.} The state of the colony is recorded.
+\end{enumerate}
+Updates within a step are synchronous: the result does not depend on the order in which mice are processed. No
+step uses the total population size; the cap is checked only after step 7.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Design concepts}
+
+\paragraph{Basic principles} Crowding beyond a threshold damages the reproductive state; conception needs both
+partners in good state; mice live long and breed for most of their lives; and mice are attracted to those they
+have met. Together these rules give a colony in which damage is local and breeding stops when most mice sit in
+crowded cells. The demography (gestation, nest period, litter size) is fixed from the literature and is not a rule.
+
+\paragraph{Emergence} The population curve, the peak, the end of births and the time of extinction are not
+imposed; they emerge from the weekly rules. So do cohesive groups: with $\alpha>0$ mice follow their companions,
+the colony concentrates in few cells, and these cells exceed $m_c$ while most of the lattice is empty. The peak is
+therefore far below the spatial capacity $K_\gamma=m_cL^2$.
+
+\paragraph{Adaptation} Not used. Mice have no decision to adapt: movement is a random draw, and $s$ changes only by
+the damage and recovery rules.
+
+\paragraph{Objectives} Not used.
+
+\paragraph{Learning} Not used. The affinities are a memory of past proximity that biases movement, but no behaviour
+is learned or optimised.
+
+\paragraph{Prediction} Not used.
+
+\paragraph{Sensing} A weaned mouse senses only its own affinities with the mice in the cells of its Moore
+neighbourhood. It does not sense occupancy, the state of others, or the population size. Damage is imposed on the
+mouse by the occupancy of its cell; the mouse does not perceive it.
+
+\paragraph{Interaction} Interactions are local. Direct: a female mates with a male in the same cell; mice at
+Chebyshev distance at most one reinforce their affinity. Indirect: mice in the same cell raise each other's
+occupancy $m$, which damages all of them. Mice do not compete for food or space and do not fight.
+
+\paragraph{Stochasticity} Random draws are used for: the initial cells and ages; the cell chosen in movement; the
+mate chosen by a female; conception; the litter size; the survival of each pup at birth; the sex of each pup;
+and death. Everything else is deterministic. The initial ages and cells use the same generator as the dynamics.
+
+\paragraph{Collectives} Not represented. Groups of mice form from the affinities but are not entities of the model
+and have no state.
+
+\paragraph{Observation} The code records the state of the colony at week 0 and at the end of every week
+(Section~\ref{sec:odd-sub-obs}). The patterns are computed from these series by a frozen evaluator.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Initialization}
+
+At week 0 the colony has $N_0=400$ mice: 200 males and 200 females. Each mouse gets
+\begin{itemize}
+\item a cell drawn uniformly and independently from the $L^2$ cells (several mice may share a cell);
+\item an age drawn uniformly and independently from the integers $4,5,\dots,52$ weeks;
+\item the state $s=1$;
+\item $g=0$ and $\ell=0$: no female is pregnant.
+\end{itemize}
+There are no affinities: $F_{ij}=0$ for all pairs. The sex ratio is exactly one half at start; there are no
+founders in a single cell. The initial ages mean that some mice are not yet of reproductive age ($a<6$) and that
+nobody is a nestling at start.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Input data}
+
+The model uses no input data: no external driver, no file and no time series.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Submodels}
+
+Table~\ref{tab:sm-params} lists the parameters. In what follows $N_t$ is the number of mice at the end of week $t$,
+$\Pi_{[0,1]}(z)=\min\{1,\max\{0,z\}\}$ and $(z)_+=\max\{0,z\}$.
+
+\begin{table}[!htb]
+\centering
+\caption{Parameters of the model in the reference configuration. ``Literature'' values are those of the Demography
+section of the main text, with their sources; ``calibrated'' values were chosen against the essential patterns;
+``fixed'' values are conventions or were fixed beforehand.}
+\label{tab:sm-params}
+\small
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+Symbol & Meaning & Value & Source \\
+\midrule
+$L$ & side of the lattice (cells) & 30 & fixed \\
+$T$ & maximum length of a run (weeks) & 2000 & fixed \\
+$N_0$ & initial population, half of each sex & 400 & fixed \\
+$[a_{\rm lo},a_{\rm hi}]$ & range of the initial ages (weeks) & 4--52 & fixed \\
+$m_c$ & crowding threshold (weaned mice per cell) & 16 & calibrated \\
+$\gamma$ & damage rate per extra mouse & 0.15 & calibrated \\
+$r$ & recovery rate per week & 0.001 & calibrated \\
+$\alpha$ & attraction weight & 12 & calibrated \\
+$\eta$ & reinforcement of the affinity & 0.2 & fixed \\
+$\delta$ & decay of the affinity per week & 0.01 & fixed \\
+$\varepsilon$ & smallest affinity kept & $10^{-6}$ & fixed \\
+$p_0$ & conception rate & 0.105 & fixed by the doubling time \\
+$g_0$ & gestation (weeks) & 3 & literature \\
+$n_0$ & nest period (weeks) & 3 & literature \\
+$\{\xi\}$, $\{\pi_\xi\}$ & litter sizes, probabilities & see below & literature \\
+$q$ & survival of a pup at birth & 0.8 & literature \\
+$a_{\min},\ a_{\rm rep}$ & first and last age of breeding (weeks) & 6, 80 & literature \\
+$a_{\max}$ & senescence age (weeks) & 120 & literature \\
+$k$ & steepness of senescence (per week) & 0.15 & fixed \\
+$\mu_{\rm bg}$ & background mortality per week & 0.003 & literature (bound) \\
+$N_{\rm cap}$ & population cap that stops a run & $40\,000\,L^2/900$ & numerical safeguard \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The litter size $\xi$ takes the values $3,\dots,10$ with probabilities
+$0.03,\,0.07,\,0.15,\,0.25,\,0.23,\,0.15,\,0.08,\,0.04$ (mean $6.55$).
+
+\subsubsection{Movement (step 1)}
+\label{sec:odd-sub-move}
+
+Let $A_i(y)=\sum_{j\ne i,\ x_j=y}F_{ij}$ be the total affinity of $i$ with the mice that are in cell $y$ at the
+end of week $t$, and let $\mathcal N(x)$ be the Moore neighbourhood of $x$ inside the lattice. A weaned mouse $i$
+moves to $y\in\mathcal N(x_i)$ with probability
+\begin{equation}
+  P(i\to y)=\frac{1+\alpha A_i(y)}{\sum_{y'\in\mathcal N(x_i)}\bigl(1+\alpha A_i(y')\bigr)}.
+  \label{eq:odd-move}
+\end{equation}
+All weaned mice choose at once from the same snapshot, so a mouse does not see where the others go. Staying put is
+one of the choices. The weight does not depend on occupancy, on state or on age. At a hard edge the cells outside the
+lattice have zero weight: the mouse chooses among the remaining cells of $\mathcal N(x_i)$ (six on an edge, four in
+a corner), with the same formula. A mouse without acquaintances ($A_i\equiv0$) moves uniformly among them. Nestlings
+do not move and are not drawn for. The affinities used are those left by step 2 of the previous week; a pup born
+in that week has $F=0$ with everybody until the next step 2.
+
+\subsubsection{Affinities (step 2)}
+
+After movement, for every pair $\{i,j\}$ of living mice, nestlings included:
+\begin{equation}
+  F_{ij}\leftarrow\begin{cases}(1-\eta)F_{ij}+\eta & \text{if } \max(|x_i-x_j|,|y_i-y_j|)\le1,\\
+  (1-\delta)F_{ij}& \text{otherwise,}\end{cases}
+  \label{eq:odd-aff}
+\end{equation}
+with $\eta=0.2$ and $\delta=0.01$. A pair that has not met starts from $F=0$, so a first encounter gives $F=\eta$.
+After the update an affinity below $\varepsilon=10^{-6}$ is deleted, and so is every affinity of a mouse that dies
+(step 7). The code stores only pairs that have met and applies the decay lazily; this is equivalent to the
+step-by-step rule above. The affinity is symmetric, one number for each unordered pair.
+
+\subsubsection{Occupancy and crowding damage (steps 3 and 4)}
+\label{sec:odd-sub-damage}
+
+The occupancy $m_i$ is counted after movement and before births and deaths:
+\[
+  m_i=\#\{\text{weaned mice in the cell of }i\}\quad(i\text{ included if weaned}),\qquad
+  m_i=\#\{\text{weaned mice in the cell of }i\}+1\ \text{ if $i$ is a nestling.}
+\]
+Nestlings thus do not count in the occupancy of anybody, but each nestling has itself plus the weaned mice of its cell.
+Pups born in this week are not yet in the colony. Then, for every mouse of any age and sex,
+\begin{equation}
+  s_i\leftarrow\Pi_{[0,1]}\bigl(s_i+r-\gamma\,(m_i-m_c)_+\bigr).
+  \label{eq:odd-damage}
+\end{equation}
+There is no age window, no social learning and no threshold for recovery: every mouse recovers at rate $r$ when
+$m_i\le m_c$, and a mouse with $s=0$ can recover. A mouse in a cell with at least
+$m_c+\lceil(1+r)/\gamma\rceil=23$ weaned mice ends the week with $s=0$.
+
+\subsubsection{Births and conception (step 5)}
+
+\paragraph{Gestation} Each pregnant female ($g_i>0$) has $g_i\leftarrow g_i-1$. A female whose counter becomes $0$ has
+a litter due. The counter is set at conception, so a litter is born exactly $g_0=3$ weeks after conception. If the
+mother dies in between, the litter is lost. A mother can be of any age at birth; only conception requires
+reproductive age.
+
+\paragraph{Mate choice and conception} The eligible females are those with $6\le a_i\le80$ and $g_i=0$ after the
+decrement above, so a female whose litter is due this week is eligible. A female whose cell has no male with
+$6\le a\le80$ does not conceive. Otherwise she picks one of the males of reproductive age in her cell, uniformly,
+independently of their states, and conceives with probability
+\begin{equation}
+  p_{\rm conc}=p_0\,s_f\,s_m,
+  \label{eq:odd-conc}
+\end{equation}
+with the states after step 4. A male can be chosen by several females in the same week, and there is no mate
+fidelity and no pairing between weeks. Mating takes place within the cell only; neighbouring cells are not
+searched. A female that conceives sets $g_i=g_0$ and draws the litter size $\ell_i$ from the law above.
+
+\paragraph{Birth} For each due litter of size $\ell$ the number of surviving pups is Binomial$(\ell,q)$ with
+$q=0.8$; this does not depend on $s$ or on the mother's age. Each surviving pup is born in the cell of its mother
+(her cell in this week), with age $0$, with the state $s$ of its mother after step 4, with $g=0$ and $\ell=0$, and
+it is male with probability $1/2$ independently of its siblings. Pups are created after the conception draws, so
+a pup cannot be chosen as a mate or conceive in the week of its birth. The pups lost at birth are not recorded
+as mice. A pup that is born stays in the colony until it dies by step 7: there is no further pup mortality other
+than $\mu_{\rm bg}$ and senescence.
+
+\subsubsection{Ageing and death (steps 6 and 7)}
+
+Every mouse, the new pups included, has $a_i\leftarrow a_i+1$. A pup born in this week thus has age 1 when its
+first death is drawn, and it is a nestling during the movement of the next three weeks (ages 1, 2 and 3) and is
+weaned and mobile from the fourth week after its birth. Then every mouse dies independently with probability
+\begin{equation}
+  p_d(a)=1-\bigl(1-h(a)\bigr)(1-\mu_{\rm bg}),\qquad h(a)=\frac{1}{1+e^{-k(a-a_{\max})}},
+  \label{eq:odd-death}
+\end{equation}
+where $a$ is the age after ageing, $a_{\max}=120$, $k=0.15$ and $\mu_{\rm bg}=0.003$. The probability does not
+depend on sex, state, cell or crowding. Dead mice are removed with their affinities. A pregnant female that dies loses
+her litter.
+
+\subsubsection{Observation, end of a run and cap}
+\label{sec:odd-sub-obs}
+\label{sec:odd-sub-end}
+
+At week 0 and after each week the code records: the number of mice $N_t$, by sex; the surviving births $B_t$ of that
+week; the litters conceived and the size of the litters born; the deaths; the mean and the quantiles of $s$; the
+numbers and mean state of mice of reproductive age; the mean age; the occupancy of the cells (maximum, variance,
+fraction of cells occupied); the number of affinities; and, for the patterns, the fraction of mice in crowded cells. From these
+series, which are written for every week of every run, the evaluator derives $\Npk$, $\tpk$, $t_{99}$, $\Text$ and the
+other quantities of the patterns. The run stops when $N_t=0$ (extinction at week $\Text=t$), at $t=T$ (the run is
+then censored), or when $N_t>N_{\rm cap}$ after a week (the run is flagged as exploded, and the last state is
+recorded). In every run of the paper the cap is $40\,000\,L^2/900$ (40\,000 for $L=30$, about $2.8\,\Kg$); only the arms
+without damage or without state-dependent conception reach it.
+
+\paragraph{Switched off in the reference configuration} The code has options for: periodic edges; a different
+initial condition (founders in one cell); refuges with soft or hard capacity and a preference of damaged mice for
+them; jumps of long range; a plasticity window of $s$ by age; social recovery of $s$; a ceiling of competence;
+inheritance of $s$ below one; crowd aversion; territoriality and defeat of males; mating in the Moore
+neighbourhood; a refractory period; several movement sub-steps per week and asynchronous movement; a dominant-male mating
+rule; mortality that depends on $s$; and exponents of $s$ in conception and in pup survival. In the reference
+configuration all take the value that switches them off, the exponent of $s$ in conception is $1$ and the exponent in
+pup survival is $0$ (pup survival is $q$ regardless of $s$).
+
+\subsubsection{Reproducibility}
+
+The code is in \repourl{} (package \texttt{u25}; the reference configuration is the preset \texttt{A\_core}). Each run
+uses its own generator, \texttt{numpy.random.default\_rng} seeded with
+\texttt{SeedSequence([base\_seed, rep])}, with $\texttt{rep}=0,\dots,n-1$; arms of the same experiment share
+\texttt{base\_seed}, so their runs use common random numbers.
+A run is a deterministic function of its configuration and its seed and does not depend on the number of processes
+used for the ensemble, which are independent. All draws of a run come from this one generator.

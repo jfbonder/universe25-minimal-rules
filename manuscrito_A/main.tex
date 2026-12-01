@@ -1,0 +1,44 @@
+% Paper A: a minimal set of local rules for the macroscopic course of Universe 25.
+% Build with ./build.sh.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\input{preamble}
+
+\journal{Ecological Modelling}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{A minimal set of local rules for the rise and collapse of Calhoun's Universe~25}
+
+\author{Juli\'an Fern\'andez Bonder}
+\ead{jfbonder@dm.uba.ar}
+\affiliation{organization={Departamento de Matemática, FCEN, Universidad de Buenos Aires, and Instituto de
+Cálculo, UBA--CONICET},
+  city={Buenos Aires},
+  country={Argentina}}
+
+\input{sections/abstract}
+
+\begin{keyword}
+agent-based model \sep pattern-oriented modelling \sep minimal model \sep density dependence \sep reproductive
+suppression \sep house mouse \sep Universe~25
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+\input{sections/intro}
+\input{sections/model}
+\input{sections/experiments}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/conclusions}
+
+\input{sections/declarations}
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{refs}
+
+\end{document}

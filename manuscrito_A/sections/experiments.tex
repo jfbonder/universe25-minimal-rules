@@ -1,0 +1,99 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\subsection{Patterns}
+\label{sec:patterns}
+
+We translated the population course of Universe~25 into patterns that can be scored in every run
+(Table~\ref{tab:patterns}). They describe the population, its births and its deaths, never the behaviour or the
+internal state of individuals. Each pattern has a role fixed before calibration. Essential patterns define the
+phenomenon, and four of them are anti-patterns that rule out wrong ways to obtain it. Desirable patterns are
+reported but decide nothing. One pattern, the slow start of the decline, was held out: it was never computed
+during calibration and is evaluated once, on the final runs. A run passes if it passes all essential patterns.
+
+\begin{table}[!tb]
+\centering
+\caption{Macroscopic patterns of Universe~25, their role and their criterion. $\Npk$: maximum population;
+$\tpk$: week of the maximum of the 5-week moving average of $N$; $\Kg=m_cL^2$: spatial capacity; $t_{99}$: week by
+which 99\,\% of all births have occurred; $\Text$: week of extinction; $T=2000$ weeks. Calhoun's values are from
+\citet{Calhoun1973}. The criteria, including the marginal grades, are given in full in
+Supplementary Data (Section~D2).}
+\label{tab:patterns}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{1.25cm}p{0.65cm}>{\hsize=0.8\hsize}Y>{\hsize=1.3\hsize}Y>{\hsize=0.9\hsize}Y@{}}
+\toprule
+Role & ID & Pattern & Criterion (pass) & Universe~25 \\
+\midrule
+Essential & O4 & Peak far below capacity, space left empty & $\Npk/\Kg\le0.8$ and $\ge10\,\%$ of cells empty
+  at $\tpk$ & 2\,200 of 3\,840 places; nest boxes left empty \\
+ & O5 & Births end abruptly near the peak & $N(t_{99})/\Npk\ge0.7$, $(t_{99}-\tpk)/\tpk\le0.5$, births peak
+  no later than $\tpk$ & last surviving young about day 600; peak day 560 \\
+ & O6 & Decline without rebound & no rebound $\ge0.1\Npk$; per-capita births on the way down $\le10\,\%$ of
+  those on the way up & no recovery \\
+ & O7 & Extinction & $N=0$ before $T$; at least 90\,\% of runs extinct & projected \\
+ & A1 & (anti) plateau at capacity & $\ge80\,\%$ of post-peak weeks within 10\,\% of $\Npk$ for $\ge100$
+  weeks, at $\Npk/\Kg\ge0.8$ & --- \\
+ & A2 & (anti) breeding resumes & births fall below 1\,\% of their maximum and return above 10\,\%, or two
+  rebounds of $N$ & --- \\
+ & A3 & (anti) late slowdown & per-capita fecundity halves only after $\tpk+2$ & growth slowed long before
+  the peak \\
+ & A4 & (anti) collapse by social deaths & $\ge50\,\%$ of post-peak deaths from social stress & decline through
+  ageing \\
+\midrule
+Desirable & O8 & Long decline & $(\Text-\tpk)/\tpk\ge1$ & about 2.2 (projected) \\
+ & O9 & Old, mostly female survivors & at the first post-peak week with $N\le0.05\Npk$: youngest mouse at
+  least $0.8\,(t-t_{99})$ weeks old, and $>50\,\%$ females & 22 males, 100 females (day 1444) \\
+\midrule
+Held out & O8b & Slow start of the decline & $N(1.31\,\tpk)/\Npk\ge0.8$ & 0.93 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Calibration}
+\label{sec:calibration}
+
+Only $\alpha$, $\gamma$, $m_c$ and $r$ were calibrated; the demography, including $p_0$, was fixed beforehand
+(Section~\ref{sec:demography}). We tested 280 parameter points with 20 to 120 replicates each, against the
+essential patterns only, and chose a point in the interior of the region where all of them pass in at least
+90\,\% of the runs, except the abrupt end of births (Section~\ref{sec:res-sufficiency}). The calibration seeds are
+disjoint from those of the results.
+
+\subsection{Necessity and null models}
+\label{sec:design-necessity}
+
+\emph{Sufficiency}: the four rules reproduce every essential pattern. \emph{Necessity}:
+removing any one rule makes at least one essential pattern fail. We removed each rule in turn from the calibrated
+model, leaving everything else unchanged: no crowding damage ($\gamma=0$); conception independent of the state
+(probability $p_0$); a short life ($a_{\max}=60$ weeks, breeding up to 50 weeks); and no attraction ($\alpha=0$).
+A fourth null model, with uniform relocation every week, removes all spatial structure. A pattern is generic if
+it passes in at least two null models, and then does not discriminate between model structures.
+To locate the end of the slow-recovery regime, we swept $r$ from 0 to $\gamma$.
+
+\subsection{Robustness}
+\label{sec:design-robustness}
+
+We varied, one at a time: the attraction $\alpha$ from 0 to 24 (11 values); the number of movement steps per week
+from 1 to 7 (one per day); the background mortality from 0 to 0.008 per week; the gestation from 2 to 4 weeks;
+synchronous instead of dispersed initial ages; the arena size ($L=15$, 30, 60, at fixed density); and the
+initial colony (eight founders in one cell instead of 400 mice). Exploratory ensembles varied the initial number
+of mice, from 8 to 1\,800 in random cells, and drew the initial states at random. A Morris screening \citep{Morris1991} varied eight parameters jointly ($\alpha$, $\gamma$,
+$m_c$, $r$, $p_0$, $\mu_{\rm bg}$, gestation and $a_{\max}$; 180 points, 10 runs each).
+
+\subsection{Statistics}
+
+Each run is an independent replicate with its own seed, and runs of different arms share seeds. A rate is the
+fraction of runs that pass a pattern, with a 95\,\% Wilson interval \citep{Wilson1927}. The model reproduces a
+pattern if the lower bound of that interval is at least 0.8, and a removed rule is necessary for a pattern if the
+upper bound of the arm is below 0.8 and the 95\,\% Newcombe interval of the difference with the full model
+excludes zero \citep{Newcombe1998}. The three confirmatory hypotheses (sufficiency, necessity and the held-out
+pattern), the patterns, the criteria, the ensembles and the seeds were fixed in an analysis plan deposited before
+the production runs (OSF Registries, \url{https://osf.io/wge6f}, doi:10.17605/OSF.IO/WGE6F), and were
+evaluated as registered (outcomes and deviations in Supplementary Data, Section~D4); every other analysis is exploratory. The final ensembles have 200 runs per arm (60 to
+100 in the sweeps).
+
+\paragraph{Implementation} Starting from the author's preliminary implementation and rules, AI agents (Claude
+Opus 5.5, Anthropic, through Claude Code) implemented and extended the code, ran the
+simulations and the statistical analyses, and searched the literature. The author set the objectives, the
+qualitative targets and the rules, and approved each stage. The code has an automated test suite, scripts
+regenerate every figure and number from the archived outputs, and the history is under version control.

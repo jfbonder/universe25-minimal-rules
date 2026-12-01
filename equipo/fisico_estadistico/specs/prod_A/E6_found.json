@@ -1,0 +1,18 @@
+{
+ "group": "results_v3/prod_A/founders",
+ "ensembles": [
+  {
+   "name": "founders8",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "initial_age_dist": "founders",
+    "founders_n": 8,
+    "founders_age": 7
+   },
+   "n": 100,
+   "base_seed": 25600,
+   "T": 2000
+  }
+ ]
+}

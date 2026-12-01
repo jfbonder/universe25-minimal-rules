@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+**/runs/*.npz
+**/*.tmp*.npz
+manuscrito_A/*.aux
+manuscrito_A/*.bbl
+manuscrito_A/*.blg
+manuscrito_A/*.log
+manuscrito_A/*.out
+manuscrito_A/*.spl
+.pytest_cache/

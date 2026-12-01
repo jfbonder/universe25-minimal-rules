@@ -1,0 +1,56 @@
+{
+ "group": "results_v3/explor_structured",
+ "ensembles": [
+  {
+   "name": "N620_structured",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 310,
+    "n_females": 310
+   },
+   "n": 100,
+   "base_seed": 29100,
+   "T": 2000,
+   "structure": {
+    "adults": 150,
+    "groups": 14
+   }
+  },
+  {
+   "name": "N620_structured_g7",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 310,
+    "n_females": 310
+   },
+   "n": 100,
+   "base_seed": 29101,
+   "T": 2000,
+   "structure": {
+    "adults": 150,
+    "groups": 7
+   }
+  },
+  {
+   "name": "N620_structured_g28",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 310,
+    "n_females": 310
+   },
+   "n": 100,
+   "base_seed": 29102,
+   "T": 2000,
+   "structure": {
+    "adults": 150,
+    "groups": 28
+   }
+  }
+ ]
+}

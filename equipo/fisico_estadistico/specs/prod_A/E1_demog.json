@@ -1,0 +1,82 @@
+{
+ "group": "results_v3/prod_A/demog",
+ "ensembles": [
+  {
+   "name": "ref",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "mu0",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "mu_bg": 0.0
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "mu0.001",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "mu_bg": 0.001
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "mu0.008",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "mu_bg": 0.008
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "gest2",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "gestation_weeks": 2
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "gest4",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "gestation_weeks": 4
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  },
+  {
+   "name": "ic_sync",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "initial_age_dist": "sync",
+    "initial_age": 4
+   },
+   "n": 200,
+   "base_seed": 25200,
+   "T": 2000
+  }
+ ]
+}

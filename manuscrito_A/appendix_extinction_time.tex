@@ -1,0 +1,420 @@
+% ======================================================================================================
+% Supplementary section: the time scale of extinction (probabilist, paper A).
+% Companion of appendix_proofs.tex: it uses its notation, its environments and its labels
+% (lem:app-deaths, lem:app-switch, thm:app-extinction, prop:app-ratchet, prop:app-sterile, prop:app-leak), so it
+% must be \input AFTER appendix_proofs.tex. Like that file, it compiles with a minimal preamble
+% (\usepackage{amsmath,amsthm}) and uses no amssymb symbol. Results are numbered \appletter.1, \appletter.2, ...
+% with \appletter redefined below to the number of the section that contains them (S3 in supplement.tex).
+% Numbers: equipo/probabilista/text/{certify.py,sim_snap.py,sim_cert_online.py}; runs with seeds 41000-41199,
+% 42000-42199, 43000-45029, 50000-55029 (none in the reserved range 25100-25700).
+% ======================================================================================================
+\makeatletter
+\providecommand{\appletter}{A}
+\@ifundefined{appthm}{\newtheorem{appthm}{Theorem}\renewcommand{\theappthm}{\appletter.\arabic{appthm}}}{}
+\@ifundefined{applem}{\newtheorem{applem}[appthm]{Lemma}}{}
+\@ifundefined{appprop}{\newtheorem{appprop}[appthm]{Proposition}}{}
+\@ifundefined{appconj}{\newtheorem{appconj}[appthm]{Conjecture}}{}
+\@ifundefined{appdefn}{\newtheorem{appdefn}[appthm]{Definition}}{}
+\@ifundefined{appcor}{\newtheorem{appcor}[appthm]{Corollary}}{}
+\@ifundefined{proof}{%
+  \newenvironment{proof}[1][Proof]{\par\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}}{}
+\makeatother
+\providecommand{\Text}{T_{\rm ext}}
+\providecommand{\apE}{\mathrm{E}}
+\providecommand{\apP}{\mathrm{P}}
+\providecommand{\apind}{\mathbf{1}}
+\providecommand{\apmin}{a_{\min}}
+\providecommand{\aprep}{a_{\mathrm{rep}}}
+\providecommand{\apmax}{a_{\max}}
+\providecommand{\tlast}{t_{\rm last}}
+\providecommand{\Tcert}{T_{\rm cert}}
+\providecommand{\tpk}{t_{\rm pk}}
+
+\section{The time scale of extinction}
+\label{app:text}
+\renewcommand{\appletter}{\thesection}\setcounter{appthm}{0}
+
+Theorem~\ref{thm:app-extinction} proves that the colony dies, but its constants cannot tell an extinction time of
+$170$ weeks from one of $10^{10^8}$ weeks. This section proves an upper bound on $\Text$ of the right order of
+magnitude, in the form of a \emph{certificate}: an explicit function of the state of the colony at a stopping time
+which, once it is small, guarantees with probability at least $1-\varepsilon$ that no further conception occurs
+and that every mouse is dead after at most $\apmax+g_0+O(\sqrt{\ln N})$ more weeks
+(Theorem~\ref{thm:text-cert}). The certificate holds for every recovery rate $r\ge0$, every $\alpha$, $\gamma$ and
+$m_c$ and every movement rule; in the simulations it is attained a few weeks after the last birth for $r=0$ and
+overestimates the extinction time by a median of $5$ to $6$ weeks (Table~\ref{tab:text-check}). What it does not
+give is \emph{when} the certificate is attained: that time, which carries all the dependence on space and
+attraction, is only measured (Section~\ref{sec:text-open}).
+
+Two points of method. First, no deterministic horizon bounds $\Text$ almost surely: the colony outlives any fixed
+time with positive probability (Proposition~\ref{prop:text-noas}). The correct statements are therefore ``with
+probability at least $1-\varepsilon$'' or limits in probability, and the horizon must grow, at least like
+$\sqrt{\ln N_0}$, with the initial population. Second, the bound is conditional on the state at a stopping time
+and is computed from it; combined with the simulated law of that stopping time it gives an unconditional bound,
+but the law itself is not derived. Table~\ref{tab:text-status} summarises the status of each statement.
+
+\begin{table}[!htb]
+\centering
+\caption{Status of the statements of this section. ``Proved'' means a complete proof is given here; ``numerical''
+means supported only by simulation.}
+\label{tab:text-status}
+\small
+\begin{tabular}{@{}p{0.62\textwidth}p{0.30\textwidth}@{}}
+\hline
+Statement & Status \\
+\hline
+$\apP(\Text>t)>0$ for every $t$; no horizon independent of $N_0$ (Proposition~\ref{prop:text-noas}) & proved \\
+No conception after $t$ with probability $\ge1-\Psi(X_t)$ (Lemma~\ref{lem:text-psi}) & proved, any $r\ge0$,
+$\alpha$, $\gamma$ \\
+$\apP(\Text>\tau_\varepsilon+U_\varepsilon)\le\varepsilon$, $U_\varepsilon\le\apmax+g_0+O(\sqrt{\ln N})$, and a
+matching lower bound (Theorem~\ref{thm:text-cert}) & proved, any $r\ge0$, $\alpha$, $\gamma$ \\
+$\Text-\tlast\le\apmax+4$ with probability $\ge0.95$, given the mean number of births
+(Proposition~\ref{prop:text-tlast}) & proved; the mean is measured \\
+The certificate is sharp: $\Tcert-\Text$ has median $5$--$6$ weeks, $L=15$--$120$ (Tables~\ref{tab:text-check}
+and~\ref{tab:text-size}) & numerical \\
+Law of $\tau_\varepsilon$; $\tau_\varepsilon$ of the order of the growth time plus $O(\ln|G|)$
+(Conjecture~\ref{conj:text-tau}) & numerical / open \\
+\hline
+\end{tabular}
+\end{table}
+
+Notation is that of \ref{sec:app-chain}: $X_t$ is the state at the end of week $t$, $a_i$, $s_i$ the age and state
+of mouse $i$, $g_f$ and $\ell_f$ the gestation counter and stored litter size of female $f$,
+$S_\mu(a)=\prod_{b=1}^a(1-p(b))$ the survival function, and $\Text=\inf\{t:N_t=0\}$. We set $S_\mu(a)=1$ for
+$a\le0$. Recall that in week $t+u$ conception (W4) uses the age reached at the end of week $t+u-1$, so a mouse of
+age $a_i$ at the end of week $t$ is of reproductive age in week $t+u$ if and only if
+$\apmin\le a_i+u-1\le\aprep$, and that a pup born in week $t+g$ has age $u-g$ at step (W4) of week $t+u>t+g$.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{No almost-sure horizon}
+\label{sec:text-noas}
+
+\begin{appprop}[no almost-sure horizon]\label{prop:text-noas}
+Assume (A2). (a) For every $t\ge0$, $\apP(\Text>t)\ge\max_iS_\mu(a_i^0+t)/S_\mu(a_i^0)>0$, the maximum running over
+the founders. (b) If the $N_0$ founders all have age at most $a^*$, then for every $t$,
+$\apP(\Text\le t)\le\bigl(1-S_\mu(a^*+t)/S_\mu(a^*)\bigr)^{N_0}$, which tends to $0$ as $N_0\to\infty$.
+\end{appprop}
+
+\begin{proof}
+$\Text$ is at least the death time of every founder. By Lemma~\ref{lem:app-deaths} the founders survive
+independently, founder $i$ for $t$ more weeks with probability
+$S_\mu(a_i^0+t)/S_\mu(a_i^0)=\prod_{j=1}^t(1-p(a_i^0+j))$, which is positive by (A2) and, since $p$ is
+increasing, decreasing in $a_i^0$. Both claims follow.
+\end{proof}
+
+Thus no statement of the form ``$\Text\le T^*$ almost surely'' can hold, and none of the form
+``$\apP(\Text\le T^*)\ge1-\varepsilon$ for every $N_0$'': by Proposition~\ref{prop:text-noas}(b) and the tail of the life span
+(proof of Proposition~\ref{prop:app-sterile}), the longest-lived founder alone keeps the colony alive for about
+$\apmax-a^*+\sqrt{(2/k)\ln N_0}$ weeks, a horizon that grows without bound as $N_0\to\infty$. The theorem below has this form, with the
+$\sqrt{\ln N}$ correction made explicit.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{A certificate that breeding has ended}
+\label{sec:text-psi}
+
+\begin{appdefn}[fertility certificate]\label{def:text-psi}
+Let $x$ be a state of the chain (the state at the end of some week), and $r\ge0$ the recovery rate. For a mouse
+$i$ of $x$ and $u\ge1$ let $\sigma_i(u)=\min\{1,s_i+ru\}$ and $e_i(u)=\apind\{\apmin\le a_i+u-1\le\aprep\}$. For a
+pregnant female $f$ ($g_f\ge1$) let
+$d_f(u)=\tfrac12q\,\ell_f\,\apind\{\apmin\le u-g_f\le\aprep\}$, and $d_f\equiv0$ if $f$ is not pregnant. Let
+\begin{align*}
+  \bar s(u)=\max\Bigl(&\{\sigma_m(u):m\text{ male},\ e_m(u)=1\}\\
+  &\cup\{\sigma_f(u):f\text{ female},\ d_f(u)>0\}\Bigr),\qquad\max\emptyset:=0,
+\end{align*}
+and
+\begin{equation}
+  \Psi(x)\;=\;p_0\sum_{u\ge1}\bar s(u)\sum_{f\text{ female}}\sigma_f(u)\,\bigl[e_f(u)+d_f(u)\bigr].
+  \label{eq:text-psi}
+\end{equation}
+\end{appdefn}
+
+The sum is finite: every term vanishes for $u>\aprep+g_0$. $\bar s(u)$ bounds the state of any male that could
+be a mate in week $t+u$ if no conception occurs after $t$: a male of $x$ of reproductive age then, or a son of a
+litter already in gestation. For $r=0$, \eqref{eq:text-psi} reads
+$\Psi(x)=p_0\sum_u\bar s(u)\sum_fs_f[e_f(u)+d_f(u)]$: a product of the fertility of the females (state times
+remaining reproductive weeks) and of the largest state among the available males. In particular, for $r=0$,
+$\Psi=0$ on the sterile set $\Sigma$ of Proposition~\ref{prop:app-ratchet}(d), and also as soon as all females, or
+all males, that can still breed or be born from a current pregnancy have $s=0$.
+
+\begin{applem}[no further conception]\label{lem:text-psi}
+For every $r\ge0$, every $\alpha,\gamma\ge0$, $m_c$ and every movement rule in (W1), and every $t\ge0$,
+\[
+  \apP\bigl(\text{some female conceives in a week }t'>t\bigm|\mathcal F_t\bigr)\;\le\;\Psi(X_t).
+\]
+The same holds with $t$ replaced by a stopping time $\tau$, on $\{\tau<\infty\}$.
+\end{applem}
+
+\begin{proof}
+Let $\kappa$ be the first week after $t$ with a conception ($\kappa=\infty$ if there is none), and fix $u\ge1$.
+On $\{\kappa\ge t+u\}$ no litter is conceived in weeks $t+1,\dots,t+u-1$, so the mice present at step (W4) of week
+$t+u$ are mice of $X_t$ or surviving pups of the litters in gestation at the end of week $t$. On that event:
+(i) a mouse $i$ of $X_t$ has state at most $\sigma_i(u)$, because each step (W3) adds at most $r$ and states are at
+most $1$; (ii) a pup of a pending litter of $f$, born in week $t+g_f$, has at birth its mother's state after
+(W3) of that week, at most $s_f+rg_f$, and afterwards gains at most $r$ per week, so its state is at most
+$\sigma_f(u)$; (iii) a female can conceive in week $t+u$ only if she is of reproductive age, that is, $e_f(u)=1$
+for a female of $X_t$ or $\apmin\le u-g_f\le\aprep$ for a daughter of a pending litter of $f$; (iv) her mate is a
+male of reproductive age in her cell, which by (i)--(iii) applied to males has state at most $\bar s(u)$. Hence,
+given the history up to (W4) of week $t+u$, each such female conceives with probability at most
+$p_0\,\sigma\,\bar s(u)$, where $\sigma$ is the bound (i) or (ii) on her state. Taking conditional expectations,
+\begin{align*}
+  \apP(\kappa=t+u\mid\mathcal F_t)&\le\apE\bigl[\apind\{\kappa\ge t+u\}\,\#\{\text{conceptions in week }t+u\}
+  \bigm|\mathcal F_t\bigr]\\
+  &\le p_0\,\bar s(u)\sum_f\sigma_f(u)\Bigl(e_f(u)+\apE\bigl[D_f(u)\bigm|\mathcal F_t\bigr]\Bigr),
+\end{align*}
+where $D_f(u)$ is the number of surviving daughters of the pending litter of $f$ that are of reproductive age in
+week $t+u$. The litter is born only if $f$ survives to term, each of its $\ell_f$ pups survives birth with
+probability $q$ and is female with probability $1/2$, independently of the past, so
+$\apE[D_f(u)\mid\mathcal F_t]\le d_f(u)$. Summing over $u\ge1$ gives the bound. For a stopping time $\tau$, apply
+this on each event $\{\tau=t\}\in\mathcal F_t$ and sum.
+\end{proof}
+
+The lemma uses only the form $p_0s_fs_m$ of rule~2, the bound $r$ on the weekly gain of state, maternal
+transmission of $s$ and the demography. Crowding damage, attraction and space do not enter: they act only
+through the state $X_t$ at which $\Psi$ is evaluated. The bound ignores that pregnant females cannot conceive,
+that a female needs a male in her cell and that mothers may die before term; it is therefore conservative.
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{The certified extinction time}
+\label{sec:text-cert}
+
+For a state $x$ with $N(x)$ mice and $U\ge0$ let
+\begin{equation}
+  \Lambda_U(x)=\sum_{i}\frac{S_\mu(a_i+U)}{S_\mu(a_i)}+\sum_{f:\,g_f\ge1}q\,\ell_f\,S_\mu(U-g_f+1),
+  \label{eq:text-lambda}
+\end{equation}
+and $N'(x)=N(x)+q\sum_{f:\,g_f\ge1}\ell_f=\Lambda_0(x)$. If $x=X_t$, $\Lambda_U(x)$ bounds the expected
+number of mice of $x$, and of pups of its pending litters, alive at the end of week $t+U$.
+
+\begin{appthm}[certified extinction time]\label{thm:text-cert}
+Assume (A1)--(A3), $\gamma>0$ and any $r\ge0$, $\alpha\ge0$. Fix $\varepsilon\in(0,1)$ and let
+\begin{gather*}
+  \tau_\varepsilon=\inf\{t\ge0:\Psi(X_t)\le\varepsilon/2\},\qquad
+  U_\varepsilon(x)=\min\{U\ge0:\Lambda_U(x)\le\varepsilon/2\},\\
+  \Tcert=\tau_\varepsilon+U_\varepsilon(X_{\tau_\varepsilon}).
+\end{gather*}
+Then $\tau_\varepsilon$ is an almost surely finite stopping time, and:
+\begin{itemize}
+\item[(a)] $\apP(\Text>\Tcert\mid\mathcal F_{\tau_\varepsilon})\le\varepsilon$; in particular
+$\apP(\Text>\Tcert)\le\varepsilon$, and $\apP(\Text>t)\le\varepsilon+\apP(\Tcert>t)$ for every $t$;
+\item[(b)] with $v_\varepsilon(N)=\bigl\lceil\sqrt{(2/k)\ln^+\bigl(2N\,S_\mu(\apmax)/\varepsilon\bigr)}\,\bigr\rceil$,
+\[
+  U_\varepsilon(X_{\tau_\varepsilon})\;\le\;\apmax+g_0+v_\varepsilon\bigl(N'(X_{\tau_\varepsilon})\bigr);
+\]
+\item[(c)] if $a_y$ is the age of the youngest mouse alive at the end of week $\tau_\varepsilon$ and
+$d=\lceil k^{-1}\ln(2/(1-e^{-k}))\rceil$, then
+$\apP(\Text-\tau_\varepsilon>u\mid\mathcal F_{\tau_\varepsilon})\ge\tfrac12(1-\mu)^u$ for every
+$u\le\apmax-a_y-d$.
+\end{itemize}
+\end{appthm}
+
+\begin{proof}
+$\Psi(X_t)$ is a function of $X_t$, so $\tau_\varepsilon$ is a stopping time; it is finite because $\Text<\infty$
+almost surely (Theorem~\ref{thm:app-extinction}) and $\Psi(\emptyset)=0$.
+
+(a) Let $\tau=\tau_\varepsilon$ and $U=U_\varepsilon(X_\tau)$, both $\mathcal F_\tau$-measurable. If no
+conception occurs after $\tau$, the mice alive at the end of week $\tau+U$ are mice of $X_\tau$ or pups of the
+litters pending at $\tau$. By Lemma~\ref{lem:app-deaths} and the strong Markov property, a mouse of age $a_i$ at
+$\tau$ is alive at $\tau+U$ with probability $S_\mu(a_i+U)/S_\mu(a_i)$, and the expected number of surviving pups of
+a pending litter of $f$, born in week $\tau+g_f$, that are alive at $\tau+U$ is at most $q\ell_fS_\mu(U-g_f+1)$.
+By Markov's inequality the probability that one of them is alive is at most $\Lambda_U(X_\tau)\le\varepsilon/2$.
+By Lemma~\ref{lem:text-psi} at the stopping time $\tau$, the probability of a conception after $\tau$ is at most
+$\Psi(X_\tau)\le\varepsilon/2$. The union of the two events contains $\{\Text>\tau+U\}$. The last claim is
+$\{\Text>t\}\subset\{\Text>\Tcert\}\cup\{\Tcert>t\}$.
+
+(b) As in the proof of Proposition~\ref{prop:app-sterile}(a), $S_\mu(a+U)/S_\mu(a)\le S_\mu(U)$ because $p$ is
+increasing, and $S_\mu(U-g_f+1)\le S_\mu(U-g_0+1)\le S_\mu(U-g_0)$; hence $\Lambda_U(x)\le N'(x)\,S_\mu(U-g_0)$. For
+$U=\apmax+g_0+v$, $S_\mu(\apmax+v)\le S_\mu(\apmax)e^{-kv(v+1)/2}\le S_\mu(\apmax)e^{-kv^2/2}$, which is at most
+$\varepsilon/(2N')$ when $v\ge v_\varepsilon(N')$.
+
+(c) $\Text-\tau_\varepsilon$ is at least the residual life of the youngest mouse at $\tau_\varepsilon$, which,
+given $\mathcal F_{\tau_\varepsilon}$, has the law of Lemma~\ref{lem:app-deaths}; the estimate is that of the proof
+of Proposition~\ref{prop:app-sterile}(b), which uses nothing else.
+\end{proof}
+
+For the reference parameters $S_\mu(\apmax)=2.0\times10^{-3}$, $g_0=3$ and $\sqrt{2/k}=3.65$, so with
+$\varepsilon=0.05$ the bound (b) is $U_\varepsilon\le130$ for $N'\le400$, $132$ for $N'\le2\,000$, $133$ for
+$N'\le10^4$ and $136$ for $N'\le10^6$: the logarithm makes the size of the colony almost irrelevant. The exact
+$U_\varepsilon(X_{\tau_\varepsilon})$ is smaller, about $\apmax-a_y$, because the youngest mouse at
+$\tau_\varepsilon$ is usually a few weeks old or more. Together, (b) and (c) say that from the certified time on
+the colony lives for $\apmax-a_y+O(\sqrt{\ln N})$ more weeks: the duration of the sterile phase is set by the
+life span, as in Proposition~\ref{prop:app-sterile}, but without having to wait for the sterile set $\Sigma$.
+
+The size of the colony at $\tau_\varepsilon$ need not be known. Every week adds at most $\apB=\xi_{\max}C_M$ pups
+and at most $C_M$ litters are pending per counter value (Lemma~\ref{lem:app-switch}(d)), so deterministically
+$N'(X_t)\le N_0+\apB\,(t+g_0)$. Hence, with probability at least $1-\varepsilon$,
+\[
+  \Text\;\le\;\tau_\varepsilon+\apmax+g_0+v_\varepsilon\bigl(N_0+\apB(\tau_\varepsilon+g_0)\bigr),
+\]
+and the last term is $O(\sqrt{\ln|G|+\ln\tau_\varepsilon})$ because $\apB\propto|G|$. For the reference parameters ($\apB=1.98\times10^5$) and $\tau_\varepsilon\le200$ this
+gives $U_\varepsilon\le138$ at $\varepsilon=0.05$, against $132$ with the actual $N'$. In the limit of a large
+arena at fixed density the theorem therefore proves $\Text-\tau_\varepsilon\le\apmax+O_{\apP}(\sqrt{\ln|G|})$
+as long as $\ln\tau_\varepsilon=O_{\apP}(\ln|G|)$, and (c) bounds it from below by $\apmax-a_y-d$: the
+dependence of $\Text$ on $|G|$ beyond $\sqrt{\ln|G|}$ is in $\tau_\varepsilon$ and in the age $a_y$ of the
+youngest mouse at that time, a quantity between $0$ and $\apmax+O(\sqrt{\ln|G|})$.
+
+\begin{appcor}[$r=0$]\label{cor:text-r0}
+If $r=0$, then $\tau_\varepsilon\le\sigma$ for every $\varepsilon$, where $\sigma$ is the sterility time of
+Proposition~\ref{prop:app-ratchet}(d); hence
+$\apP\bigl(\Text>\sigma+\apmax+g_0+v_\varepsilon(N_\sigma)\bigr)\le\varepsilon$.
+\end{appcor}
+
+\begin{proof}
+$\Psi=0$ on $\Sigma$, as noted after Definition~\ref{def:text-psi}, so $\tau_\varepsilon\le\sigma$. For the
+bound, no conception occurs after $\sigma$ and there are no pending litters at $\sigma$, so by
+Proposition~\ref{prop:app-sterile} and Markov's inequality
+$\apP(\Text-\sigma>U\mid\mathcal F_\sigma)\le\Lambda_U(X_\sigma)\le N_\sigma S_\mu(U)$, and the computation in the
+proof of Theorem~\ref{thm:text-cert}(b) applies with $N'=N_\sigma$.
+\end{proof}
+
+For $r>0$ the set $\Sigma$ is not absorbing and Corollary~\ref{cor:text-r0} has no analogue, but
+Theorem~\ref{thm:text-cert} needs none: positive recovery only enlarges $\Psi$ through the terms $ru$, by at most
+$r(\aprep+g_0)=0.083$ in each state, which is the scale $rT_f$ of Proposition~\ref{prop:app-leak}. This answers
+for the extinction time the question that Proposition~\ref{prop:app-leak} leaves open for later generations: the
+descendants of recovered mice can breed, but whether they will is decided, with explicit probability, by the state
+at a single stopping time.
+
+The last birth $\tlast$ is not a stopping time, so Theorem~\ref{thm:text-cert} does not apply at it directly.
+A union bound over all pups gives the following, which uses the mean number of births.
+
+\begin{appprop}[after the last birth]\label{prop:text-tlast}
+Assume (A1)--(A3) and $\gamma>0$, and let $B_{\rm tot}=\sum_tB_t$ be the total number of births. For every
+$U\ge0$,
+\[
+  \apP(\Text>\tlast+U)\;\le\;\apE[B_{\rm tot}]\,S_\mu(U+1)+\sum_{i=1}^{N_0}\frac{S_\mu(a_i^0+U)}{S_\mu(a_i^0)} .
+\]
+\end{appprop}
+
+\begin{proof}
+A mouse alive at the end of week $\tlast+U$ is a founder, then of age at least $a_i^0+U$, or a pup born in some
+week $b\le\tlast$, then alive at the end of week $b+U$. By Lemma~\ref{lem:app-deaths} the expected number of pups
+born in week $b$ alive at the end of week $b+U$ is $\apE[B_b]\,S_\mu(U+1)$; sum over $b$ (monotone convergence)
+and over the founders, and use Markov's inequality. $\apE B_{\rm tot}\le\apB\,\apE\Text<\infty$ by
+Lemma~\ref{lem:app-switch} and Theorem~\ref{thm:app-extinction}.
+\end{proof}
+
+The only proved bound on $\apE B_{\rm tot}$ is astronomical, so the proposition is quantitative only with the
+measured value: with $\apE B_{\rm tot}\approx1.75\times10^3$ (reference model, $L=30$) and the founders of the main
+text, the right-hand side is below $0.05$ for $U=124$, and an error of a factor $10$ in $\apE B_{\rm tot}$ changes
+$U$ by two weeks ($U=122$ and $126$). The observed $\Text-\tlast$ ranges over $93$--$123$ weeks in $200$ runs (median $113$).
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{Numerical check}
+\label{sec:text-check}
+
+We computed $\Psi(X_t)$ every week in $200$ runs of the reference model with $r=0$ and $200$ with
+$r=10^{-3}$ ($L=30$, $N_0=400$), and recorded $\tau_\varepsilon$, $U_\varepsilon$ and $\Tcert$
+(Table~\ref{tab:text-check}).
+
+\begin{table}[!htb]
+\centering
+\caption{Certified and observed extinction times, reference model, $L=30$, $200$ runs per row,
+$\varepsilon=0.05$. Medians, with the 5th--95th percentiles in brackets; weeks. ``Missed'' counts the runs with
+$\Text>\Tcert$, which Theorem~\ref{thm:text-cert} bounds in expectation by $\varepsilon\times200=10$.}
+\label{tab:text-check}
+\small
+\begin{tabular}{@{}lcc@{}}
+\hline
+ & $r=0$ & $r=10^{-3}$ \\
+\hline
+Peak $\tpk$ & 42 [35, 51] & 41 [35, 50] \\
+Last birth $\tlast$ & 58 [43, 79] & 58 [41, 89] \\
+Certified stopping time $\tau_\varepsilon$ & 62.5 [47, 84] & 109 [100, 137] \\
+$U_\varepsilon(X_{\tau_\varepsilon})$ & 115 [101, 120] & 67 [55, 79] \\
+Certified extinction time $\Tcert$ & 176 [162, 197] & 177 [161, 209] \\
+Extinction time $\Text$ & 171 [156, 191] & 171 [154, 204] \\
+$\Tcert-\Text$ & 5 [1, 11] & 6 [0, 10] \\
+Missed ($\Text>\Tcert$) & 4 & 5 \\
+\hline
+\end{tabular}
+\end{table}
+
+Three observations. (i) The certificate is sharp: it exceeds the observed extinction time by $5$--$6$ weeks in
+the median and by at most $15$ weeks, out of $\approx170$; at $\varepsilon=0.01$ it is missed in $1$ run out of $200$ for
+each value of $r$. (ii) For $r=0$, $\tau_{0.05}-\tlast$ has median $4$ weeks ($95$th percentile $18$): births stop
+essentially when the certificate says so, and $\tau_\varepsilon$ coincides with the first week with $\Psi=0$ in most
+runs (in $195$ of $200$). For $r=10^{-3}$, $\tau_\varepsilon$ comes about $50$ weeks after the last birth, because sterile females keep a
+potential recovery $ru$ until they age out, but $U_\varepsilon$ is correspondingly shorter and $\Tcert$ is as
+sharp as for $r=0$. (iii) $\Text-\tau_\varepsilon$ is close to $\apmax-a_y$ (median difference $-5$ weeks, all
+runs above the lower bound of Theorem~\ref{thm:text-cert}(c)). No conception was ever observed after
+$\tau_\varepsilon$.
+
+\paragraph{Size series} At the initial density of the main text ($N_0/|G|=4/9$) and $L=15$, $30$, $45$, $60$, $90$
+and $120$ ($100$, $100$, $100$, $100$, $50$ and $30$ runs for each value of $r$), all runs went extinct and the
+certificate behaved the same at every size (Table~\ref{tab:text-size}): $\Tcert-\Text$ has median $5$--$6$ weeks and
+the certificate is missed in $11$ of $480$ runs for $r=0$ and $9$ of $480$ for $r=10^{-3}$ (at most $\varepsilon=5\,\%$
+allowed). The time of the peak does not depend on the size; the last birth, the certified time and the extinction
+time grow by $10$--$12$ weeks per unit of $\ln|G|$, over a range of $|G|$ of a factor $64$ in which the peak
+population grows from $5\times10^2$ to $3\times10^4$. Over this range a fit in $\sqrt{\ln|G|}$ is as good, so the
+data do not distinguish the two forms; they exclude a growth exponential in $|G|$.
+
+\begin{table}[!htb]
+\centering
+\caption{Size series at fixed initial density, $\varepsilon=0.05$: medians (weeks) and number of runs with
+$\Text>\Tcert$. Upper block $r=0$, lower block $r=10^{-3}$.}
+\label{tab:text-size}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\hline
+$L$ & runs & $N_{\rm pk}$ & $\tpk$ & $\tlast$ & $\tau_\varepsilon$ & $\Tcert$ & $\Text$ & missed \\
+\hline
+15 & 100 & 501 & 39 & 43 & 47 & 162 & 155.5 & 3 \\
+30 & 100 & 1\,906 & 41 & 57.5 & 62 & 176.5 & 171.5 & 3 \\
+45 & 100 & 4\,224 & 42 & 64 & 69 & 183 & 178 & 3 \\
+60 & 100 & 7\,511 & 43 & 71 & 77.5 & 189.5 & 183.5 & 1 \\
+90 & 50 & 16\,959 & 43 & 77.5 & 87 & 196.5 & 191.5 & 0 \\
+120 & 30 & 29\,711 & 42 & 90 & 100.5 & 209 & 203 & 1 \\
+\hline
+15 & 100 & 501 & 39 & 46 & 97 & 164 & 158.5 & 3 \\
+30 & 100 & 1\,925 & 42.5 & 57.5 & 110 & 176 & 170.5 & 2 \\
+45 & 100 & 4\,299 & 42 & 69 & 119.5 & 187.5 & 182 & 2 \\
+60 & 100 & 7\,490 & 42 & 74 & 124 & 193 & 184.5 & 1 \\
+90 & 50 & 16\,922 & 43 & 88.5 & 137.5 & 207.5 & 202.5 & 0 \\
+120 & 30 & 29\,746 & 43 & 84.5 & 142.5 & 203.5 & 197.5 & 1 \\
+\hline
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------------------------------------------------------------
+\subsection{What is not proved: the time to the certificate}
+\label{sec:text-open}
+
+Theorem~\ref{thm:text-cert} reduces the time scale of extinction to that of the stopping time
+$\tau_\varepsilon$: $\Text=\tau_\varepsilon+\apmax-a_y+O_{\apP}(\sqrt{\ln N})$. Everything that depends on space,
+attraction and crowding is in $\tau_\varepsilon$, and we have no rigorous bound on it of the right order. The
+obstacle is the one noted in~\ref{sec:app-open}. A group of fertile mice that never holds more than $m_c$ weaned
+mice per cell is never damaged and breeds at the undamaged rate; nothing in the rules prevents such a group from
+staying small and isolated, and no bound uniform in the movement rule can exclude it, because the lattice process
+with $\alpha=0$ is also bounded and also dies (Theorem~\ref{thm:app-extinction}) yet peaks at about
+$2.1\times10^4$ mice, above $K_\gamma$, rather than at $2\times10^3$. A rigorous bound on $\tau_\varepsilon$ would
+have to use attraction quantitatively.
+
+\begin{appconj}[time to the certificate]\label{conj:text-tau}
+For the reference parameters at fixed initial density $N_0/|G|$, and every $\varepsilon\in(0,1)$, the family
+$\tau_\varepsilon-c\ln|G|$ is tight as $|G|\to\infty$, for some constant $c>0$ not depending on $\varepsilon$.
+\end{appconj}
+
+By Theorem~\ref{thm:text-cert}(b)--(c) and the remark after it, the conjecture implies
+$\Text/\ln|G|\to c$ in probability, with $c$ the rate at which the last fertile groups disappear. The size
+series gives $c\approx10$--$12$ weeks; it supports with confidence only the weaker statement that $\tau_\varepsilon$
+grows sub-exponentially in $|G|$ (collapse rather than metastability, in the sense of~\ref{sec:app-open}).
+
+\paragraph{Heuristic} With $\alpha>0$, mice live in cohesive groups and pups are born in their mother's cell. A
+group with a fertile pair grows (doubling in about $53$ days) until it holds more than $m_c$ weaned mice. Its size
+then decreases only by deaths, which are rare before senescence, so it stays above $m_c$ and every member loses at
+least $\gamma$ per week: after at most $\lceil1/\gamma\rceil=7$ such weeks, all members, and all pups they still
+bear, have $s=0$. With $r=0$ the damage is permanent and inherited (Proposition~\ref{prop:app-ratchet}). The time for
+a pair-founded group to pass $m_c$ is a few litters, $25$--$35$ weeks, which with the damage time accounts for
+$\tpk\approx42$ and for the bulk of $\tlast$. The tail of $\tau_\varepsilon$ comes from the last fertile groups: if
+each of the $\propto|G|$ groups stays fertile beyond time $t$ with probability decaying like $e^{-t/\tau_B}$, the last
+one stops at $\tau_B\ln|G|+O(1)$, a Gumbel maximum, which is the form of the conjecture. The late litters that make
+criterion~O5 fail in some runs presumably come from such groups (not checked here). Turning this into a proof requires two
+things we cannot control: that groups keep their identity (attraction against the random part of movement), and
+that distinct groups are nearly independent (a finite correlation length).
+
+\paragraph{Simplified models} The three simplifications we considered do not close the gap. Without space
+(a single cell) the model is trivial: the founders exceed $M$ at once, everyone has $s=0$ after the first week, and
+$\Text$ is the largest residual life span. Panmictic mating (Theorem~\ref{thm:app-panmictic}) removes the cells in
+which crowding is counted, and with it rule~1. A well-mixed lattice, in which every mouse is placed uniformly at
+random every week, has a deterministic fluid limit as $|G|\to\infty$, and for a finite-type truncation of a related
+model a dichotomy of this kind (collapse in time $t_0+O(\ln|G|)$ if the fluid limit becomes sterile) can be proved;
+but the well-mixed lattice has no attraction, which is the rule that sets the time scale here, so it would prove the
+form of Conjecture~\ref{conj:text-tau} for another model.

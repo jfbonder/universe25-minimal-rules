@@ -1,0 +1,46 @@
+% Last subsection of S2: exploratory sweep of the arena size. Numbers: results_v3/explor_size/size_summary.json
+% (equipo/fisico_estadistico/explor_size_A.py; specs in equipo/fisico_estadistico/specs/explor_size/).
+\subsection{Arena size (exploratory)}
+\label{sec:sm-size}
+
+The results of Section~S1 hold for every arena: the bounds depend on its size, the conclusions do not. To see how
+the simulated course depends on the arena, we ran the calibrated model on lattices of side $L=10$, 15, 20, 30, 45,
+60, 90 and 120, with 200 runs each, the initial population scaled with the area ($400\,L^2/900$ mice, half of each
+sex) and the cap at $40\,000\,L^2/900$. Seeds ($27\,000+L$) are disjoint from those of the production runs. This
+sweep was not part of the registered analysis plan and is exploratory. Patterns are evaluated with the same frozen
+evaluator and criteria as in the main text.
+
+\begin{table}[!htb]
+\centering
+\caption{Arena size. Medians over 200 runs per size; $\Kg=m_cL^2$; end of births is the week from which no more pups are born;
+$\Text$ with its 10th and 90th percentiles. O5: abrupt end of births; A2: no renewed breeding; joint: all
+essential patterns with Wilson lower bound $\ge0.8$ and $\Pext\ge0.9$. Every run went extinct.}
+\label{tab:sm-size}
+\small
+\begin{tabular}{@{}rrrrlrrl@{}}
+\hline
+$L$ & $\Npk/\Kg$ & $\tpk$ & end of births & $\Text$ & O5 & A2 & joint \\
+\hline
+10 & 0.144 & 36 & 40 & 150 [141, 172] & 0.97 & 0.69 & no \\
+15 & 0.139 & 40 & 47 & 157 [146, 175] & 0.93 & 0.72 & no \\
+20 & 0.136 & 43 & 51 & 161.5 [151, 178] & 0.93 & 0.82 & no \\
+30 & 0.134 & 41 & 60 & 170 [159, 191] & 0.78 & 0.96 & no \\
+45 & 0.132 & 42 & 66 & 180 [168, 206] & 0.74 & 0.99 & no \\
+60 & 0.131 & 42 & 69 & 186 [173, 210] & 0.76 & 1.00 & no \\
+90 & 0.130 & 42 & 68 & 196 [181, 221] & 0.88 & 1.00 & yes \\
+120 & 0.130 & 42 & 68 & 204 [189, 224] & 0.92 & 1.00 & yes \\
+\hline
+\end{tabular}
+\end{table}
+
+Three features stand out (Table~\ref{tab:sm-size}). First, the population scales with the area and the density
+does not: the peak stays at 0.13--0.14 of the capacity and near week 42 while the area grows 144-fold, and every
+run goes extinct. Second, the extinction time grows only logarithmically with the area. A least-squares fit of the
+medians gives $\Text\approx97.5+10.9\ln L^2$ weeks, with largest residual 2.2
+weeks over the eight sizes; doubling $L$ adds about 15 weeks. The end of births stops moving from
+$L\approx60$, so beyond that size the increase comes from the longer survival of the last mice when there are more
+of them. This matches the form of the bound of Theorem~\ref{thm:text-cert}, which depends on the size of the arena only through a
+logarithm. Third, the qualitative course is reproduced better in larger arenas. In small arenas renewed breeding
+appears (A2 below 0.8 for $L\le15$), through demographic noise in few groups; the abrupt end of births dips between
+$L=30$ and 60 and recovers for larger $L$, and the joint criterion is met for $L\ge90$. The failure of the abrupt
+end of births in the registered reference arena ($L=30$) may therefore be in part a finite-size effect.

@@ -1,0 +1,3727 @@
+{
+ "plan": "docs/analysis_plan_A.md",
+ "deposit_doi": "10.17605/OSF.IO/WGE6F",
+ "commit": "e342785c8d62b9a2f3f89fea2a3c323111c70d3d",
+ "u25_tree": "270cf05a98b54d120ae9fcf52f93347efdf514ea",
+ "evaluator_sha256": "0bb097c205f20ceef6fe64f006f32bf283adfb94843a8eb9c02314ebdc1e639a",
+ "seed_rule": "numpy.random.default_rng(numpy.random.SeedSequence([base_seed, rep])), rep = 0..n-1",
+ "python": "3.11.18",
+ "numpy": "2.4.6",
+ "scipy": "1.17.1",
+ "pandas": "3.1.2",
+ "started": "2026-12-01T03:51:07+0000",
+ "specs": {
+  "C_confirm": {
+   "sha256": "de7bab79d44f403974a752935d061e8131cdbbacd70f9872aef38e93b72ba8e8",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "ref",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000
+     }
+    },
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "rm_damage",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "gamma": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "rm_stateconc",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "conc_s_exp": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "rm_longlife",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "a_max": 60.0,
+      "repro_age_max": 50
+     }
+    },
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "rm_alpha",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/confirm",
+     "name": "null_randmove",
+     "n": 200,
+     "base_seed": 25100,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.0,
+      "jump_prob": 1.0,
+      "jump_mode": "uniform"
+     }
+    }
+   ]
+  },
+  "E1_demog": {
+   "sha256": "fddf34cc6dc8793f40e9d68daf3f9f9cc269cdf8fa1e05ef84e2001960ea48ea",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "ref",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "mu0",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "mu_bg": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "mu0.001",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "mu_bg": 0.001
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "mu0.008",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "mu_bg": 0.008
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "gest2",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "gestation_weeks": 2
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "gest4",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "gestation_weeks": 4
+     }
+    },
+    {
+     "group": "results_v3/prod_A/demog",
+     "name": "ic_sync",
+     "n": 200,
+     "base_seed": 25200,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "initial_age_dist": "sync",
+      "initial_age": 4
+     }
+    }
+   ]
+  },
+  "E2_mobil": {
+   "sha256": "2b83e9aabddbfab10879cebfd4708fe0ed36a84730ea0f2fcf7aa7c67ba2093b",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/mobil",
+     "name": "ms1",
+     "n": 200,
+     "base_seed": 25300,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "move_substeps": 1
+     }
+    },
+    {
+     "group": "results_v3/prod_A/mobil",
+     "name": "ms2",
+     "n": 200,
+     "base_seed": 25300,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "move_substeps": 2
+     }
+    },
+    {
+     "group": "results_v3/prod_A/mobil",
+     "name": "ms4",
+     "n": 200,
+     "base_seed": 25300,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "move_substeps": 4
+     }
+    },
+    {
+     "group": "results_v3/prod_A/mobil",
+     "name": "ms7",
+     "n": 200,
+     "base_seed": 25300,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "move_substeps": 7
+     }
+    }
+   ]
+  },
+  "E3_alpha": {
+   "sha256": "6856a8d434aa8f4ad19ee8a5fee64c8fda7d2acb1adac6a6533fcaafc2f9ddba",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a0",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a0.25",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.25
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a0.5",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a1",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a2",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 2.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a4",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 4.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a6",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a8",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 8.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a12",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 12.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a16",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 16.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/alpha",
+     "name": "a24",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0
+     }
+    }
+   ]
+  },
+  "E4_rec": {
+   "sha256": "a21007286594556cc785c8b474c9f1cf142422bee14c1ae5520b4b884da9a9bd",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0.003",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.003
+     }
+    },
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0.01",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.01
+     }
+    },
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0.02",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.02
+     }
+    },
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0.05",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.05
+     }
+    },
+    {
+     "group": "results_v3/prod_A/rec",
+     "name": "r0.15",
+     "n": 100,
+     "base_seed": 25400,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "rec": 0.15
+     }
+    }
+   ]
+  },
+  "E5_size": {
+   "sha256": "942bcb0c3847f92323ff4a1aadfb8e8c5d66b0b67693e85430dce66812a95b34",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/size",
+     "name": "L15",
+     "n": 60,
+     "base_seed": 25500,
+     "T": 2000,
+     "set": {
+      "max_pop": 10000,
+      "grid_size": 15,
+      "n_males": 50,
+      "n_females": 50
+     }
+    },
+    {
+     "group": "results_v3/prod_A/size",
+     "name": "L30",
+     "n": 60,
+     "base_seed": 25500,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "grid_size": 30,
+      "n_males": 200,
+      "n_females": 200
+     }
+    },
+    {
+     "group": "results_v3/prod_A/size",
+     "name": "L60",
+     "n": 60,
+     "base_seed": 25500,
+     "T": 2000,
+     "set": {
+      "max_pop": 160000,
+      "grid_size": 60,
+      "n_males": 800,
+      "n_females": 800
+     }
+    }
+   ]
+  },
+  "E6_found": {
+   "sha256": "11dfda66c94a3dde941951eb7e2b3afa9f9e06296d1691c261969e0d909b3644",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/founders",
+     "name": "founders8",
+     "n": 100,
+     "base_seed": 25600,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "initial_age_dist": "founders",
+      "founders_n": 8,
+      "founders_age": 7
+     }
+    }
+   ]
+  },
+  "E7_morris": {
+   "sha256": "b5248c0af2cb9c5f76b2a5c4ff92bbe46b18d99b3fa903af087a6bd2a52092cb",
+   "ensembles": [
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t00p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t01p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t02p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t03p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t04p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t05p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t06p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.0,
+      "p0": 0.0983,
+      "mu_bg": 0.008,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.0,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.0,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t07p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.0983,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t08p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t09p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.0,
+      "p0": 0.0983,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.0,
+      "p0": 0.0983,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.0983,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t10p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.125,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t11p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t12p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.4,
+      "m_c": 10,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.00267,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.4,
+      "m_c": 10,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.1667,
+      "m_c": 10,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.1667,
+      "m_c": 10,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.1667,
+      "m_c": 10,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.1667,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.1667,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.1667,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.085,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t13p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.1667,
+      "m_c": 17,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.008,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.0,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.0,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t14p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00667,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t15p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 126.67
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 10,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.05,
+      "m_c": 17,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t16p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.2833,
+      "m_c": 17,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 100.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 0.5,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.05,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t17p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 6.6039,
+      "gamma": 0.2833,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 4,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.085,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t18p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.01,
+      "p0": 0.1117,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p0",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 1.8171,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p1",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 3,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p2",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.0,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p3",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.01,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p4",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 13,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p5",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 140.0
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p6",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.4,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p7",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.125,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    },
+    {
+     "group": "results_v3/prod_A/morris",
+     "name": "t19p8",
+     "n": 10,
+     "base_seed": 25700,
+     "T": 2000,
+     "set": {
+      "max_pop": 40000,
+      "alpha": 24.0,
+      "gamma": 0.1667,
+      "m_c": 20,
+      "rec": 0.00333,
+      "p0": 0.0983,
+      "mu_bg": 0.00533,
+      "gestation_weeks": 2,
+      "a_max": 113.33
+     }
+    }
+   ]
+  },
+  "morris_design": {
+   "sha256": "f7c4482d7ba1c8eece55ed7b489075ca33cad0c57efeec70105cb7617bc68663",
+   "ensembles": []
+  }
+ }
+}

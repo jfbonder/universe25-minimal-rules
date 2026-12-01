@@ -1,0 +1,60 @@
+\section{Introduction}
+\label{sec:intro}
+% Sources: the facts on Calhoun (1973) checked against the scanned original, and the literature memo for this
+% paper (verification levels and open items listed there).
+
+On 9 July 1968 John B.~Calhoun released four pairs of house mice (\emph{Mus musculus}) into a closed enclosure
+that he called Universe~25. Food and water were in excess, there were no predators and no emigration. After about
+100 days of social turmoil the colony grew roughly exponentially, doubling every 55 days or so, to 620 weaned
+mice on day 315. Growth then slowed abruptly, and stopped at about 2\,200 animals on day 560, well below the 3\,840 animals that the 256 nest boxes could
+shelter; many mice crowded together while some nest boxes stayed empty. The last young to survive weaning were
+born around day 600, with the population still near its maximum. The colony then declined through ageing without
+recovery, and Calhoun projected its extinction. Along the way he described a breakdown of social behaviour:
+territorial males that no longer defended their sites, mothers that abandoned their young, withdrawn males pooled
+in the centre of the floor, and the unwounded, non-breeding ``beautiful ones''. Mice moved late in the decline to
+uncrowded enclosures bred very poorly. Calhoun read the collapse as a failure of social roles, not of resources
+\citep{Calhoun1973}, extending the ``behavioral sink'' of his earlier rat experiments \citep{Calhoun1962}.
+
+The experiment became an icon of overpopulation, and its interpretation is contested. Calhoun presented it as a metaphor for human society, and the popular message, ``density causes pathology'',
+detached itself from his own emphasis on the design of space and the quality of social contact
+\citep{RamsdenAdams2009}. Studies of crowding questioned whether density itself, rather than the mechanisms
+behind it, is the cause \citep{Freedman1975}. As evidence, Universe~25 has obvious weaknesses: it was a single run
+of an inbred strain, without replicates or a low-density control, its behavioural observations were qualitative,
+and its extinction was projected rather than observed.
+
+Some facts are not in dispute. Closed colonies of house mice with food in excess stop growing below the limit set
+by food, because breeding fails or litters do not survive \citep{Southwick1955a}. Cues from grouped females delay
+puberty in female mice \citep{Drickamer1977}, and intrinsic regulation through social behaviour is an old theme of
+small-mammal ecology \citep{Christian1950}. What is specific to Universe~25 is the outcome: breeding stopped for
+good and the colony died out, rather than settling at a stable size.
+
+Several recent models address Universe~25. \citet{GwizdallaDus2026} built a non-spatial agent-based model,
+fitted its growth to Calhoun's census at day 315, and made the decline start when the population exceeds imposed
+critical sizes, above which litters are abandoned, males turn into ``beautiful ones'' and an individual deviation
+factor degrades. \citet{MartinMendez2027} use a system-dynamics
+model whose stocks are behavioural classes of mice and a stock of social integrity; it reproduces the trajectory
+closely, and its thesis is that physical and social carrying capacity are distinct. Other accounts invoke a
+cognitive mechanism \citep{Mantzaris2025}, fit unimodal curves to the population series \citep{Roman2025}, or use a
+behavioural-sink model driven by a global perceived density, calibrated on Universe~25 \citep{CarucciBertolotti2026},
+and map where it survives or collapses \citep{Carucci2026}. In the two mechanistic
+models the collapse is written into the rules, as thresholds, classes or flows, and neither tests which
+ingredients are needed.
+
+Our aim is the opposite: a minimal set of individual-level rules that reproduces qualitatively the macroscopic
+course of an established colony like Universe~25 (growth, stagnation well below the space available, an abrupt
+end of births, extinction), not specific behaviours or Calhoun's numbers. The founding phase, with a few mice in
+groups that form and split, is outside its scope. No rule refers to the total population
+or to a global threshold: each mouse responds only to the mice in its own and neighbouring cells, and the demography is taken from the
+literature on \emph{Mus musculus}, not tuned. Following pattern-oriented modelling \citep{Grimm2005}, we translate
+the course of Universe~25 into falsifiable patterns, calibrate four parameters against them, hold one pattern
+out, and test minimality in both directions; hypotheses and criteria were registered before the production runs.
+
+Four rules, which amount to three mechanisms, produce the qualitative course in every run: crowding damages a
+mouse's reproductive state and conception depends on that state (together, crowding suppresses fertility), mice
+live long, and mice are attracted to familiar companions. Removing any one rule makes at least one essential
+pattern fail, and a held-out pattern, a slow start of the decline, is reproduced. Under the registered criteria,
+however, the sufficiency test is not met: the abrupt end of births passes in three runs of four. The halt far
+below capacity and the extinction hold at every initial density tried, but the level of the peak is set by the
+size of the established colony: started from Calhoun's 620 mice, the model peaks at 1\,300 to 2\,500 mice, depending on how they are
+grouped, where Universe~25 peaked at 2\,200. We also prove a carrying capacity without resources,
+proportional to the area, and a computable bound on the time to extinction.

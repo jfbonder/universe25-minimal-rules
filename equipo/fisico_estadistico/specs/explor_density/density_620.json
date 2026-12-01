@@ -1,0 +1,18 @@
+{
+ "group": "results_v3/explor_density",
+ "ensembles": [
+  {
+   "name": "N620",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "grid_size": 30,
+    "n_males": 310,
+    "n_females": 310
+   },
+   "n": 100,
+   "base_seed": 28100,
+   "T": 2000
+  }
+ ]
+}

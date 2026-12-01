@@ -1,0 +1,49 @@
+{
+ "group": "results_v3/prod_A/mobil",
+ "ensembles": [
+  {
+   "name": "ms1",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "move_substeps": 1
+   },
+   "n": 200,
+   "base_seed": 25300,
+   "T": 2000
+  },
+  {
+   "name": "ms2",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "move_substeps": 2
+   },
+   "n": 200,
+   "base_seed": 25300,
+   "T": 2000
+  },
+  {
+   "name": "ms4",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "move_substeps": 4
+   },
+   "n": 200,
+   "base_seed": 25300,
+   "T": 2000
+  },
+  {
+   "name": "ms7",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 40000,
+    "move_substeps": 7
+   },
+   "n": 200,
+   "base_seed": 25300,
+   "T": 2000
+  }
+ ]
+}

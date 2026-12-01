@@ -1,0 +1,31 @@
+{
+ "group": "results_v3/explor_size",
+ "ensembles": [
+  {
+   "name": "L90",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 360000,
+    "grid_size": 90,
+    "n_males": 1800,
+    "n_females": 1800
+   },
+   "n": 200,
+   "base_seed": 27090,
+   "T": 2000
+  },
+  {
+   "name": "L120",
+   "preset": "A_core",
+   "set": {
+    "max_pop": 640000,
+    "grid_size": 120,
+    "n_males": 3200,
+    "n_females": 3200
+   },
+   "n": 200,
+   "base_seed": 27120,
+   "T": 2000
+  }
+ ]
+}
