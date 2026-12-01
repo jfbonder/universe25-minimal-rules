@@ -4,6 +4,8 @@ Code, analysis scripts, run summaries and manuscript for the paper
 
 > J. Fernández Bonder, *A minimal set of local rules for the rise and collapse of Calhoun's Universe 25* (submitted).
 
+Archived version: doi:[10.5281/zenodo.24728360](https://doi.org/10.5281/zenodo.24728360).
+
 An agent-based model on a 30×30 lattice with weekly steps. Four individual-level rules (crowding damage to a
 reproductive state, state-proportional conception, long life, attraction to familiar mice) reproduce the
 qualitative course of an established Universe 25 colony: growth, a halt far below the space available, the end of
